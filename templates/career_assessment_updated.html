@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Assessment | AI Career Preparation System</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+        /* =====================================================
+   GLOBAL
+===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: #172033;
+
+            background:
+                linear-gradient(135deg,
+                    #f5f3ff,
+                    #eef7ff,
+                    #fff4fb);
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+   BACKGROUND CIRCLES
+===================================================== */
+
+        .bg-circle {
+            position: fixed;
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            opacity: 0.35;
+
+            z-index: -1;
+        }
+
+        .circle-1 {
+            width: 330px;
+            height: 330px;
+
+            background: #8b5cf6;
+
+            top: 80px;
+            left: -140px;
+        }
+
+        .circle-2 {
+            width: 350px;
+            height: 350px;
+
+            background: #06b6d4;
+
+            right: -150px;
+            top: 450px;
+        }
+
+        .circle-3 {
+            width: 300px;
+            height: 300px;
+
+            background: #f472b6;
+
+            bottom: -100px;
+            left: 35%;
+        }
+
+
+        /* =====================================================
+   NAVBAR
+===================================================== */
+
+        .navbar {
+
+            width: 100%;
+
+            min-height: 80px;
+
+            padding: 14px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: rgba(255, 255, 255, 0.92);
+
+            backdrop-filter: blur(20px);
+
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .brand-icon {
+
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 16px;
+
+            color: white;
+
+            font-size: 24px;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6,
+                    #ec4899);
+
+            box-shadow:
+                0 10px 25px rgba(99, 102, 241, 0.35);
+        }
+
+
+        .brand h1 {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            color: #1f2937;
+        }
+
+
+        .brand span {
+
+            display: block;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            color: #7c3aed;
+        }
+
+
+        /* DASHBOARD BUTTON */
+
+        .dashboard-btn {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 12px 20px;
+
+            border-radius: 13px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6);
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 10px 25px rgba(99, 102, 241, 0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .dashboard-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 35px rgba(99, 102, 241, 0.4);
+        }
+
+
+        /* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1150px;
+
+            margin: 35px auto 80px;
+        }
+
+
+        /* =====================================================
+   INTRO HERO
+===================================================== */
+
+        .intro {
+
+            display: grid;
+
+            grid-template-columns: 1fr 300px;
+
+            align-items: center;
+
+            gap: 40px;
+
+            padding: 45px;
+
+            border-radius: 30px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #4f46e5,
+                    #7c3aed 45%,
+                    #ec4899);
+
+            box-shadow:
+                0 25px 60px rgba(99, 102, 241, 0.3);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .intro::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            right: -120px;
+
+            top: -140px;
+        }
+
+
+        .intro::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 230px;
+            height: 230px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.07);
+
+            left: 35%;
+
+            bottom: -170px;
+        }
+
+
+        .intro-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .intro-icon {
+
+            width: 62px;
+            height: 62px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.17);
+
+            font-size: 28px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .mini-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.14);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.2);
+
+            font-size: 11px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .intro h2 {
+
+            font-size: 44px;
+
+            line-height: 1.15;
+
+            margin-bottom: 17px;
+
+            font-weight: 800;
+        }
+
+
+        .intro h2 span {
+
+            display: block;
+
+            color: #fde68a;
+        }
+
+
+        .intro p {
+
+            max-width: 650px;
+
+            color:
+                rgba(255, 255, 255, 0.88);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        /* INTRO FEATURES */
+
+        .intro-features {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 22px;
+        }
+
+
+        .intro-features div {
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255, 255, 255, 0.13);
+
+            font-size: 10px;
+
+            font-weight: 500;
+        }
+
+
+        .intro-features i {
+
+            color: #86efac;
+
+            margin-right: 4px;
+        }
+
+
+        /* =====================================================
+   HERO VISUAL
+===================================================== */
+
+        .intro-visual {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .visual-circle {
+
+            width: 245px;
+            height: 245px;
+
+            border-radius: 50%;
+
+            border:
+                2px dashed rgba(255, 255, 255, 0.45);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        .visual-icon {
+
+            width: 115px;
+            height: 115px;
+
+            border-radius: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(255, 255, 255, 0.18);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.3);
+
+            font-size: 55px;
+
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.15);
+
+            animation:
+                floating 3s ease-in-out infinite;
+        }
+
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+
+        .floating {
+
+            position: absolute;
+
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 14px;
+
+            color: white;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.2);
+
+            animation:
+                floating 3s ease-in-out infinite;
+        }
+
+
+        .f1 {
+
+            top: 0;
+
+            right: 15px;
+
+            background: #06b6d4;
+        }
+
+
+        .f2 {
+
+            right: -10px;
+
+            bottom: 35px;
+
+            background: #22c55e;
+        }
+
+
+        .f3 {
+
+            left: -10px;
+
+            bottom: 35px;
+
+            background: #f97316;
+        }
+
+
+        .f4 {
+
+            top: 30px;
+
+            left: 5px;
+
+            background: #ec4899;
+        }
+
+
+        /* =====================================================
+   INFORMATION CARDS
+===================================================== */
+
+        .info-cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-top: 25px;
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            border: 1px solid #edf0f7;
+
+            box-shadow:
+                0 10px 30px rgba(30, 41, 59, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .info-card:hover {
+
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 18px 35px rgba(30, 41, 59, 0.13);
+        }
+
+
+        .info-icon {
+
+            width: 50px;
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 15px;
+
+            color: white;
+
+            font-size: 19px;
+        }
+
+
+        .blue-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #3b82f6,
+                    #06b6d4);
+        }
+
+
+        .purple-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #8b5cf6,
+                    #6366f1);
+        }
+
+
+        .pink-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #ec4899,
+                    #f43f5e);
+        }
+
+
+        .green-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #10b981,
+                    #22c55e);
+        }
+
+
+        .info-card strong {
+
+            display: block;
+
+            font-size: 18px;
+
+            color: #20263a;
+        }
+
+
+        .info-card span {
+
+            display: block;
+
+            color: #7b8295;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+   PROGRESS CARD
+===================================================== */
+
+        .progress-card {
+
+            margin-top: 25px;
+
+            padding: 24px;
+
+            border-radius: 20px;
+
+            background: white;
+
+            border:
+                1px solid #edf0f7;
+
+            box-shadow:
+                0 10px 35px rgba(30, 41, 59, 0.08);
+        }
+
+
+        .progress-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+
+        .progress-label {
+
+            color: #7c3aed;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .progress-label i {
+
+            margin-right: 5px;
+        }
+
+
+        .progress-header h3 {
+
+            margin-top: 5px;
+
+            font-size: 15px;
+        }
+
+
+        .progress-percentage {
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+            color: #7c3aed;
+        }
+
+
+        .progress-bar {
+
+            width: 100%;
+
+            height: 13px;
+
+            border-radius: 20px;
+
+            background: #ede9fe;
+
+            overflow: hidden;
+        }
+
+
+        .progress {
+
+            width: 0%;
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(90deg,
+                    #6366f1,
+                    #8b5cf6,
+                    #ec4899);
+
+            transition:
+                width 0.4s ease;
+        }
+
+
+        /* =====================================================
+   QUESTION CARD
+===================================================== */
+
+        .question {
+
+            margin-top: 25px;
+
+            padding: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.97);
+
+            border-radius: 22px;
+
+            border:
+                1px solid #e8eaf2;
+
+            box-shadow:
+                0 12px 35px rgba(30, 41, 59, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .question:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 18px 45px rgba(99, 102, 241, 0.13);
+        }
+
+
+        .question-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .question-number {
+
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 13px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #ec4899);
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        .question-label {
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            background: #f3e8ff;
+
+            color: #7c3aed;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+
+        .question h3 {
+
+            color: #20263a;
+
+            font-size: 18px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .question-help {
+
+            color: #8a91a3;
+
+            font-size: 11px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =====================================================
+   OPTIONS
+===================================================== */
+
+        .options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .option {
+
+            min-height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 16px;
+
+            border-radius: 14px;
+
+            background: #f8f9ff;
+
+            border:
+                2px solid transparent;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+
+        .option:hover {
+
+            background: #f1efff;
+
+            border-color: #c4b5fd;
+
+            transform: translateX(3px);
+        }
+
+
+        .option input {
+
+            display: none;
+        }
+
+
+        .custom-radio {
+
+            width: 20px;
+            height: 20px;
+
+            flex-shrink: 0;
+
+            border:
+                2px solid #c7cbd8;
+
+            border-radius: 50%;
+
+            position: relative;
+        }
+
+
+        .option input:checked+.custom-radio {
+
+            border-color: #7c3aed;
+
+            background: #7c3aed;
+        }
+
+
+        .option input:checked+.custom-radio::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            top: 4.5px;
+
+            left: 4.5px;
+        }
+
+
+        .option:has(input:checked) {
+
+            background: #f3e8ff;
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 8px 20px rgba(124, 58, 237, 0.12);
+        }
+
+
+        .option-text {
+
+            flex: 1;
+
+            color: #4d5569;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        .option:has(input:checked) .option-text {
+
+            color: #6d28d9;
+        }
+
+
+        .option-arrow {
+
+            color: #b1b6c5;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+   SUBMIT
+===================================================== */
+
+        .submit-btn {
+
+            width: 100%;
+
+            margin-top: 30px;
+
+            padding: 18px 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border: none;
+
+            border-radius: 15px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #4f46e5,
+                    #7c3aed,
+                    #ec4899);
+
+            font-family: inherit;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 15px 30px rgba(99, 102, 241, 0.3);
+
+            transition: 0.3s;
+        }
+
+
+        .submit-btn:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 40px rgba(99, 102, 241, 0.4);
+        }
+
+
+        .submit-btn span {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        /* =====================================================
+   RESULT
+===================================================== */
+
+        .result-card {
+
+            display: none;
+
+            margin-top: 35px;
+
+            padding: 45px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(135deg,
+                    white,
+                    #f8f5ff);
+
+            border:
+                1px solid #e7ddff;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 60px rgba(99, 102, 241, 0.15);
+
+            animation:
+                resultAppear 0.6s ease;
+        }
+
+
+        .result-card.show {
+
+            display: block;
+        }
+
+
+        @keyframes resultAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        .result-icon {
+
+            width: 82px;
+            height: 82px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 25px;
+
+            color: white;
+
+            font-size: 36px;
+
+            background:
+                linear-gradient(135deg,
+                    #f59e0b,
+                    #f97316,
+                    #ec4899);
+
+            box-shadow:
+                0 15px 30px rgba(249, 115, 22, 0.3);
+        }
+
+
+        .result-badge {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 7px 14px;
+
+            border-radius: 30px;
+
+            color: #15803d;
+
+            background: #dcfce7;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .result-card h2 {
+
+            margin-top: 12px;
+
+            font-size: 32px;
+
+            background:
+                linear-gradient(90deg,
+                    #6366f1,
+                    #ec4899);
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .result-description {
+
+            color: #7b8295;
+
+            font-size: 12px;
+        }
+
+
+        /* SCORE */
+
+        .score-box {
+
+            max-width: 300px;
+
+            margin: 25px auto 15px;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            background: #f3e8ff;
+        }
+
+
+        .score-box span {
+
+            color: #7c3aed;
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+
+        .score {
+
+            font-size: 55px;
+
+            font-weight: 800;
+
+            color: #7c3aed;
+        }
+
+
+        /* CAREER */
+
+        .career-box {
+
+            max-width: 600px;
+
+            margin: 15px auto;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            background: #ecfdf5;
+
+            border:
+                1px solid #bbf7d0;
+        }
+
+
+        .career-box>span {
+
+            color: #15803d;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .career {
+
+            margin-top: 7px;
+
+            color: #166534;
+
+            font-size: 25px;
+
+            font-weight: 800;
+        }
+
+
+        /* MESSAGE */
+
+        .message-box {
+
+            max-width: 700px;
+
+            margin: 20px auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            text-align: left;
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            background: #eef2ff;
+        }
+
+
+        .message-box i {
+
+            width: 45px;
+            height: 45px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 13px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6);
+        }
+
+
+        .message-box p {
+
+            color: #596176;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* RESULT BUTTONS */
+
+        .result-actions {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+
+        .dashboard-result-btn,
+        .restart-btn {
+
+            padding: 12px 20px;
+
+            border-radius: 12px;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+
+        .dashboard-result-btn {
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6);
+        }
+
+
+        .restart-btn {
+
+            color: #7c3aed;
+
+            background: #f3e8ff;
+
+            border: none;
+        }
+
+
+        .dashboard-result-btn:hover,
+        .restart-btn:hover {
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+   FOOTER
+===================================================== */
+
+        footer {
+
+            padding: 42px 20px;
+
+            text-align: center;
+
+            color: white;
+
+            background: #17152d;
+        }
+
+
+        .footer-logo {
+
+            font-size: 19px;
+
+            font-weight: 700;
+        }
+
+
+        .footer-logo i {
+
+            color: #a78bfa;
+
+            margin-right: 7px;
+        }
+
+
+        footer p {
+
+            margin-top: 7px;
+
+            color: #aaa7c4;
+
+            font-size: 11px;
+        }
+
+
+        .footer-line {
+
+            max-width: 450px;
+
+            height: 1px;
+
+            background: #37324e;
+
+            margin: 20px auto;
+        }
+
+
+        footer small {
+
+            color: #77738e;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+   TABLET
+===================================================== */
+
+        @media (max-width: 950px) {
+
+            .intro {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+            .intro-content {
+
+                display: flex;
+
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+            .intro-visual {
+
+                margin-top: 20px;
+            }
+
+            .info-cards {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =====================================================
+   MOBILE
+===================================================== */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                padding:
+                    12px 20px;
+            }
+
+            .brand h1 {
+
+                font-size: 16px;
+            }
+
+            .brand span {
+
+                font-size: 8px;
+            }
+
+            .brand-icon {
+
+                width: 43px;
+                height: 43px;
+
+                font-size: 19px;
+            }
+
+            .dashboard-btn {
+
+                padding:
+                    10px 12px;
+
+                font-size: 11px;
+            }
+
+            .container {
+
+                width: 94%;
+
+                margin-top: 20px;
+            }
+
+            .intro {
+
+                padding:
+                    30px 20px;
+
+                border-radius: 23px;
+            }
+
+            .intro h2 {
+
+                font-size: 32px;
+            }
+
+            .intro p {
+
+                font-size: 12px;
+            }
+
+            .intro-features {
+
+                justify-content: center;
+            }
+
+            .info-cards {
+
+                grid-template-columns: 1fr;
+            }
+
+            .options {
+
+                grid-template-columns: 1fr;
+            }
+
+            .question {
+
+                padding:
+                    22px 17px;
+            }
+
+            .question h3 {
+
+                font-size: 15px;
+            }
+
+            .result-card {
+
+                padding:
+                    30px 18px;
+            }
+
+            .result-card h2 {
+
+                font-size: 27px;
+            }
+
+            .career {
+
+                font-size: 20px;
+            }
+
+            .result-actions {
+
+                flex-direction: column;
+            }
+
+            .dashboard-result-btn,
+            .restart-btn {
+
+                width: 100%;
+            }
+
+        }
+
+        .subject-selector {
+            margin-top: 25px;
+            padding: 24px;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid #e8eaf2;
+            box-shadow: 0 10px 30px rgba(30, 41, 59, .08);
+        }
+        .subject-selector label {
+            display: block;
+            margin-bottom: 10px;
+            color: #5b21b6;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .subject-selector select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ddd6fe;
+            border-radius: 12px;
+            background: #fafaff;
+            color: #272044;
+            font: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+        .subject-selector select:focus { border-color: #8b5cf6; }
+        .subject-selector p {
+            margin-top: 9px;
+            color: #858ba0;
+            font-size: 11px;
+        }
+        .subject-heading {
+            margin: 20px 0 0;
+            color: #6d28d9;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND -->
+
+    <div class="bg-circle circle-1"></div>
+
+    <div class="bg-circle circle-2"></div>
+
+    <div class="bg-circle circle-3"></div>
+
+
+    <!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+            <div>
+
+                <h1>AI Career</h1>
+
+                <span>Preparation System</span>
+
+            </div>
+
+        </div>
+
+
+        <a href="/dashboard" class="dashboard-btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- =====================================================
+     MAIN
+===================================================== -->
+
+    <main class="container">
+
+
+        <!-- =====================================================
+     INTRO
+===================================================== -->
+
+        <section class="intro">
+
+
+            <div class="intro-content">
+
+                <div class="intro-icon">
+
+                    <i class="fa-solid fa-bullseye"></i>
+
+                </div>
+
+
+                <div class="mini-badge">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    AI Powered Assessment
+
+                </div>
+
+
+                <h2>
+
+                    Discover Your
+
+                    <span>Career Potential</span>
+
+                </h2>
+
+
+                <p>
+
+                    Answer questions based on your interests,
+                    technical knowledge, aptitude and logical thinking
+                    to discover the career path that best matches
+                    your profile.
+
+                </p>
+
+
+                <div class="intro-features">
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Technical Skills
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Aptitude
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Logical Reasoning
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Career Interests
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISUAL -->
+
+            <div class="intro-visual">
+
+                <div class="visual-circle">
+
+
+                    <div class="visual-icon">
+
+                        <i class="fa-solid fa-user-graduate"></i>
+
+                    </div>
+
+
+                    <div class="floating f1">
+
+                        <i class="fa-solid fa-code"></i>
+
+                    </div>
+
+
+                    <div class="floating f2">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+
+                    <div class="floating f3">
+
+                        <i class="fa-solid fa-robot"></i>
+
+                    </div>
+
+
+                    <div class="floating f4">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+     INFORMATION CARDS
+===================================================== -->
+
+        <section class="info-cards">
+
+
+            <div class="info-card blue-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>20</strong>
+
+                    <span>Questions / Test</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-card purple-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-database"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>6</strong>
+
+                    <span>Separate Subjects</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-card pink-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>15 Min</strong>
+
+                    <span>Recommended Time</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-card green-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>6+</strong>
+
+                    <span>Career Paths</span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =====================================================
+     PROGRESS
+===================================================== -->
+
+        <section class="progress-card">
+
+
+            <div class="progress-header">
+
+
+                <div>
+
+                    <span class="progress-label">
+
+                        <i class="fa-solid fa-route"></i>
+
+                        Assessment Progress
+
+                    </span>
+
+
+                    <h3 id="progressText">
+
+                        Question 0 / 20
+
+                    </h3>
+
+                </div>
+
+
+                <div class="progress-percentage" id="progressPercentage">
+
+                    0%
+
+                </div>
+
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div class="progress" id="progress">
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =====================================================
+     QUESTIONS
+===================================================== -->
+
+
+        <!-- SUBJECT SELECTION -->
+        <section class="subject-selector">
+            <label for="subjectSelect"><i class="fa-solid fa-book-open"></i> Choose Assessment Subject</label>
+            <select id="subjectSelect">
+                <option value="software">Software Development</option>
+                <option value="web">Web Development</option>
+                <option value="data">Data Analytics</option>
+                <option value="ai">Artificial Intelligence</option>
+                <option value="database">Database Management</option>
+                <option value="security">Cyber Security</option>
+            </select>
+            <p>Each subject contains 20 questions. The question order is shuffled whenever you start or retake a test.</p>
+        </section>
+
+        <h3 class="subject-heading" id="subjectHeading">Software Development Assessment</h3>
+
+        <form id="assessmentForm">
+
+
+            <div id="questions"></div>
+
+
+            <button type="submit" class="submit-btn">
+
+
+                <span>
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Submit Assessment
+
+                </span>
+
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+
+            </button>
+
+
+        </form>
+
+
+        <!-- =====================================================
+     RESULT
+===================================================== -->
+
+        <section id="result" class="result-card">
+
+
+            <div class="result-icon">
+
+                <i class="fa-solid fa-trophy"></i>
+
+            </div>
+
+
+            <div class="result-badge">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Assessment Completed
+
+            </div>
+
+
+            <h2>
+
+                🎉 Great Job!
+
+            </h2>
+
+
+            <p class="result-description">
+
+                Your assessment has been successfully completed.
+
+            </p>
+
+
+            <div class="score-box">
+
+                <span>
+
+                    Your Assessment Score
+
+                </span>
+
+
+                <div class="score" id="score">
+
+                    0%
+
+                </div>
+
+            </div>
+
+
+            <div class="career-box">
+
+                <span>
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Recommended Career
+
+                </span>
+
+
+                <div class="career" id="career">
+
+                    Software Developer 💻
+
+                </div>
+
+            </div>
+
+
+            <div class="message-box">
+
+                <i class="fa-solid fa-robot"></i>
+
+
+                <p id="message">
+
+                    Your results will appear here.
+
+                </p>
+
+            </div>
+
+
+            <div class="result-actions">
+
+
+                <a href="/dashboard" class="dashboard-result-btn">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+
+                <button type="button" onclick="generateQuestions()" class="restart-btn">
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                    Take Again
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+     FOOTER
+===================================================== -->
+
+    <footer>
+
+
+        <div class="footer-logo">
+
+            <i class="fa-solid fa-robot"></i>
+
+            AI Career Preparation System
+
+        </div>
+
+
+        <p>
+
+            Learn • Practice • Improve • Succeed
+
+        </p>
+
+
+        <div class="footer-line"></div>
+
+
+        <small>
+
+            © 2026 AI Career Preparation System
+
+        </small>
+
+
+    </footer>
+
+
+    <!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+    <script>
+
+        const QUESTIONS_PER_TEST = 20;
+
+        // 20 unique subject-specific MCQs per subject, each with 4 proper options and correct answer index.
+        const subjectQuestions = {
+            software: [
+                {
+                    q: "Which data structure follows the Last-In, First-Out (LIFO) principle?",
+                    o: ["Queue", "Stack", "Linked List", "Hash Table"],
+                    a: 1
+                },
+                {
+                    q: "What is the average time complexity of searching an element in a balanced binary search tree?",
+                    o: ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+                    a: 2
+                },
+                {
+                    q: "Which OOP concept allows a child class to provide its own version of a parent class method?",
+                    o: ["Encapsulation", "Method Overriding", "Abstraction", "Composition"],
+                    a: 1
+                },
+                {
+                    q: "Which Git command creates a local copy of a remote repository?",
+                    o: ["git pull", "git init", "git clone", "git fork"],
+                    a: 2
+                },
+                {
+                    q: "What is the main purpose of unit testing?",
+                    o: ["Testing individual functions or modules in isolation", "Designing the user interface", "Deploying code to production", "Compressing source files"],
+                    a: 0
+                },
+                {
+                    q: "Which sorting algorithm works by repeatedly dividing the array in half and merging sorted halves?",
+                    o: ["Bubble Sort", "Selection Sort", "Insertion Sort", "Merge Sort"],
+                    a: 3
+                },
+                {
+                    q: "What does DRY stand for in software engineering?",
+                    o: ["Debug, Run, Yield", "Don't Repeat Yourself", "Data Reuse Yearly", "Design Ready Yesterday"],
+                    a: 1
+                },
+                {
+                    q: "Which keyword is typically used to handle runtime exceptions in Python?",
+                    o: ["catch", "try / except", "throw", "error"],
+                    a: 1
+                },
+                {
+                    q: "Which data structure stores elements as key-value pairs for fast O(1) average lookup?",
+                    o: ["Stack", "Queue", "Dictionary / Hash Map", "Binary Tree"],
+                    a: 2
+                },
+                {
+                    q: "What does an API (Application Programming Interface) allow two software systems to do?",
+                    o: ["Share hardware memory directly", "Communicate and exchange data via defined rules", "Replace the operating system", "Bypass network protocols"],
+                    a: 1
+                },
+                {
+                    q: "Which HTTP method is normally used to retrieve data without modifying server state?",
+                    o: ["POST", "DELETE", "GET", "PATCH"],
+                    a: 2
+                },
+                {
+                    q: "In Object-Oriented Programming, hiding internal object details behind public methods is called:",
+                    o: ["Encapsulation", "Recursion", "Compilation", "Iteration"],
+                    a: 0
+                },
+                {
+                    q: "What is a 'race condition' in concurrent programming?",
+                    o: ["A fast sorting benchmark", "A bug where output depends on unpredictable thread timing", "A compiler optimization pass", "A memory leak in static variables"],
+                    a: 1
+                },
+                {
+                    q: "Which Git command stages modified files for the next commit?",
+                    o: ["git commit", "git push", "git add", "git status"],
+                    a: 2
+                },
+                {
+                    q: "What is the role of a compiler?",
+                    o: ["Translates high-level source code into machine code or bytecode", "Monitors CPU temperature", "Stores database backups", "Designs UI layouts"],
+                    a: 0
+                },
+                {
+                    q: "Which design pattern ensures a class has only one shared instance?",
+                    o: ["Observer", "Factory", "Singleton", "Adapter"],
+                    a: 2
+                },
+                {
+                    q: "Which memory area typically stores local function variables and call frames?",
+                    o: ["Call Stack", "Hard Disk", "ROM", "DNS Cache"],
+                    a: 0
+                },
+                {
+                    q: "What is Continuous Integration (CI)?",
+                    o: ["Writing all code in one file", "Automatically building and testing code on every change", "Removing comments from production code", "Manually emailing code zips"],
+                    a: 1
+                },
+                {
+                    q: "Which data structure uses FIFO (First-In, First-Out) ordering?",
+                    o: ["Stack", "Tree", "Graph", "Queue"],
+                    a: 3
+                },
+                {
+                    q: "What does code refactoring improve?",
+                    o: ["Internal structure and readability without changing external behavior", "Monitor refresh rate", "Internet bandwidth", "Hard drive capacity"],
+                    a: 0
+                }
+            ],
+            web: [
+                {
+                    q: "Which HTML tag is used to create a clickable hyperlink?",
+                    o: ["<link>", "<a>", "<href>", "<url>"],
+                    a: 1
+                },
+                {
+                    q: "Which CSS property controls the space inside an element's border around its content?",
+                    o: ["margin", "padding", "gap", "spacing"],
+                    a: 1
+                },
+                {
+                    q: "What does DOM stand for in web development?",
+                    o: ["Document Object Model", "Data Output Manager", "Dynamic Order Module", "Digital Origin Map"],
+                    a: 0
+                },
+                {
+                    q: "Which CSS layout system is best suited for two-dimensional rows and columns?",
+                    o: ["Float", "CSS Grid", "Inline-block", "Position absolute"],
+                    a: 1
+                },
+                {
+                    q: "In JavaScript, which method converts a JSON string into a JavaScript object?",
+                    o: ["JSON.stringify()", "JSON.toObject()", "JSON.parse()", "JSON.decode()"],
+                    a: 2
+                },
+                {
+                    q: "Which HTML attribute specifies alternative text if an image fails to load?",
+                    o: ["title", "src", "alt", "caption"],
+                    a: 2
+                },
+                {
+                    q: "Which HTTP status code indicates a resource was not found?",
+                    o: ["200", "301", "404", "500"],
+                    a: 2
+                },
+                {
+                    q: "Which JavaScript keyword declares a block-scoped variable whose reference cannot be reassigned?",
+                    o: ["var", "let", "const", "static"],
+                    a: 2
+                },
+                {
+                    q: "What is responsive web design?",
+                    o: ["Pages that adapt cleanly across desktop, tablet, and mobile screens", "Adding background music to websites", "Writing websites only in PHP", "Disabling CSS on mobile devices"],
+                    a: 0
+                },
+                {
+                    q: "Which HTML tag is semantic for the main navigation links of a page?",
+                    o: ["<div id='menu'>", "<nav>", "<section>", "<aside>"],
+                    a: 1
+                },
+                {
+                    q: "Which CSS rule applies styles only when the viewport width is 768px or smaller?",
+                    o: ["@media (max-width: 768px)", "@screen (width <= 768px)", "@responsive 768px", "@viewport (768px)"],
+                    a: 0
+                },
+                {
+                    q: "Which JavaScript API is commonly used to make asynchronous HTTP requests from the browser?",
+                    o: ["alert()", "fetch()", "console.log()", "querySelector()"],
+                    a: 1
+                },
+                {
+                    q: "What does CORS control in web browsers?",
+                    o: ["Font rendering speed", "Cross-origin HTTP requests between different domains", "Local disk storage size", "HTML indentation"],
+                    a: 1
+                },
+                {
+                    q: "In Flask, which function generates a URL for a named route function?",
+                    o: ["redirect()", "route_path()", "url_for()", "render_template()"],
+                    a: 2
+                },
+                {
+                    q: "Which input type masks typed characters such as a user password?",
+                    o: ["type='hidden'", "type='secret'", "type='password'", "type='secure'"],
+                    a: 2
+                },
+                {
+                    q: "What is the purpose of the <meta name='viewport'> tag?",
+                    o: ["Improves mobile scaling and layout width", "Compresses PNG images", "Connects to SQL databases", "Loads Google Fonts automatically"],
+                    a: 0
+                },
+                {
+                    q: "Which CSS selector targets an element with id='header'?",
+                    o: [".header", "#header", "*header", "@header"],
+                    a: 1
+                },
+                {
+                    q: "Which HTTP method is typically used when submitting a login form with credentials?",
+                    o: ["GET", "HEAD", "POST", "OPTIONS"],
+                    a: 2
+                },
+                {
+                    q: "Which browser storage persists even after the browser tab is closed?",
+                    o: ["sessionStorage", "localStorage", "Call Stack", "RAM Buffer"],
+                    a: 1
+                },
+                {
+                    q: "What does Jinja2 template expression syntax (double curly braces) do inside a Flask HTML file?",
+                    o: ["Comments out HTML", "Renders the value of a variable passed from Python", "Runs CSS animations", "Deletes session cookies"],
+                    a: 1
+                }
+            ],
+            data: [
+                {
+                    q: "Which Python library is most widely used for working with tabular DataFrames?",
+                    o: ["Flask", "Pandas", "Tkinter", "Pytest"],
+                    a: 1
+                },
+                {
+                    q: "What does the median of a dataset represent?",
+                    o: ["The arithmetic average", "The most frequent value", "The middle value when sorted", "The difference between max and min"],
+                    a: 2
+                },
+                {
+                    q: "Which SQL clause is used to filter grouped rows after aggregation?",
+                    o: ["WHERE", "ORDER BY", "HAVING", "DISTINCT"],
+                    a: 2
+                },
+                {
+                    q: "Which chart type is best for showing a trend over continuous time?",
+                    o: ["Pie chart", "Line chart", "Scatter plot", "Treemap"],
+                    a: 1
+                },
+                {
+                    q: "What is data cleaning (data wrangling)?",
+                    o: ["Formatting hard drives", "Handling missing values, duplicates, and inconsistent formats", "Encrypting network packets", "Deploying web servers"],
+                    a: 1
+                },
+                {
+                    q: "In statistics, what does standard deviation measure?",
+                    o: ["How spread out values are around the mean", "The total number of rows", "The highest value in a column", "The median category"],
+                    a: 0
+                },
+                {
+                    q: "Which Excel / SQL aggregate function counts the number of records?",
+                    o: ["SUM()", "AVG()", "COUNT()", "MAX()"],
+                    a: 2
+                },
+                {
+                    q: "Which chart is best for checking the relationship/correlation between two numerical variables?",
+                    o: ["Scatter plot", "Pie chart", "Donut chart", "Stacked bar"],
+                    a: 0
+                },
+                {
+                    q: "What does ETL stand for in data pipelines?",
+                    o: ["Extract, Transform, Load", "Evaluate, Test, Launch", "Edit, Track, Log", "Encode, Transmit, Link"],
+                    a: 0
+                },
+                {
+                    q: "In Pandas, which method shows the first 5 rows of a DataFrame?",
+                    o: ["df.top()", "df.start()", "df.head()", "df.first()"],
+                    a: 2
+                },
+                {
+                    q: "What is an outlier in a dataset?",
+                    o: ["A column header", "A data point significantly different from other observations", "A primary key", "A missing table"],
+                    a: 1
+                },
+                {
+                    q: "Which SQL keyword removes duplicate rows from query results?",
+                    o: ["UNIQUE", "SINGLE", "DISTINCT", "FILTER"],
+                    a: 2
+                },
+                {
+                    q: "Which BI tools are commonly used to build interactive business dashboards?",
+                    o: ["Power BI and Tableau", "Git and Docker", "GCC and Clang", "Nginx and Apache"],
+                    a: 0
+                },
+                {
+                    q: "When is the median preferred over the mean?",
+                    o: ["When data has extreme outliers or heavy skew", "When all numbers are identical", "When counting text labels", "When calculating percentages"],
+                    a: 0
+                },
+                {
+                    q: "In a Pandas DataFrame, which method drops rows containing missing (NaN) values?",
+                    o: ["df.remove_null()", "df.dropna()", "df.clean()", "df.delete_empty()"],
+                    a: 1
+                },
+                {
+                    q: "What does a correlation coefficient close to +1.0 indicate?",
+                    o: ["No relationship", "Strong positive linear relationship", "Strong negative relationship", "Missing data"],
+                    a: 1
+                },
+                {
+                    q: "Which SQL JOIN returns all rows from the left table and matching rows from the right table?",
+                    o: ["INNER JOIN", "RIGHT JOIN", "LEFT JOIN", "CROSS JOIN"],
+                    a: 2
+                },
+                {
+                    q: "What is A/B testing commonly used for in analytics?",
+                    o: ["Comparing two variants (A vs B) to see which performs better", "Sorting strings alphabetically", "Backing up databases", "Checking CPU clock speed"],
+                    a: 0
+                },
+                {
+                    q: "Which Python library provides fast multi-dimensional numerical arrays?",
+                    o: ["NumPy", "Requests", "Jinja2", "BeautifulSoup"],
+                    a: 0
+                },
+                {
+                    q: "What is a KPI (Key Performance Indicator)?",
+                    o: ["A quantifiable metric measuring progress toward a goal", "A type of SQL index", "A Python package manager", "A CSS selector"],
+                    a: 0
+                }
+            ],
+            ai: [
+                {
+                    q: "Which type of machine learning uses labeled input-output pairs during training?",
+                    o: ["Unsupervised Learning", "Supervised Learning", "Reinforcement Learning", "Rule-Based Scripting"],
+                    a: 1
+                },
+                {
+                    q: "What is 'overfitting' in a machine learning model?",
+                    o: ["Model is too simple to capture patterns", "Model memorizes training noise and performs poorly on new data", "Training dataset is completely empty", "Model runs too fast on GPU"],
+                    a: 1
+                },
+                {
+                    q: "Which metric is best suited for evaluating a regression model predicting house prices?",
+                    o: ["Accuracy", "F1-Score", "Mean Squared Error (MSE)", "ROC-AUC"],
+                    a: 2
+                },
+                {
+                    q: "What does NLP stand for in Artificial Intelligence?",
+                    o: ["Neural Logic Processing", "Natural Language Processing", "Network Layer Protocol", "Numeric Learning Pipeline"],
+                    a: 1
+                },
+                {
+                    q: "Why do we split data into training and testing sets?",
+                    o: ["To evaluate how well the model generalizes to unseen data", "To double the file size", "To avoid using Python", "To delete outliers automatically"],
+                    a: 0
+                },
+                {
+                    q: "Which neural network architecture powers modern Large Language Models (LLMs)?",
+                    o: ["Transformer", "K-Means", "Decision Stump", "Linear Perceptron"],
+                    a: 0
+                },
+                {
+                    q: "Which algorithm is commonly used for unsupervised clustering?",
+                    o: ["Linear Regression", "K-Means Clustering", "Logistic Regression", "Naive Bayes"],
+                    a: 1
+                },
+                {
+                    q: "In Deep Learning, what is an 'epoch'?",
+                    o: ["One complete pass through the entire training dataset", "A single neuron weight", "A test-set accuracy score", "A type of activation function"],
+                    a: 0
+                },
+                {
+                    q: "Which Python library is widely used for classical machine learning algorithms?",
+                    o: ["Scikit-learn", "Werkzeug", "SQLite3", "Pillow"],
+                    a: 0
+                },
+                {
+                    q: "What is the role of an activation function like ReLU in a neural network?",
+                    o: ["Introduces non-linearity so the network can learn complex patterns", "Connects to the internet", "Compresses image files", "Generates SQL queries"],
+                    a: 0
+                },
+                {
+                    q: "Which task belongs to Computer Vision?",
+                    o: ["Object detection in images", "Sorting database rows", "Parsing CSS stylesheets", "Sending SMTP emails"],
+                    a: 0
+                },
+                {
+                    q: "In a classification problem with imbalanced classes, which metric is more informative than plain accuracy?",
+                    o: ["F1-Score / Precision-Recall", "File size", "Training time", "Mean Absolute Error"],
+                    a: 0
+                },
+                {
+                    q: "What is Reinforcement Learning based on?",
+                    o: ["An agent learning through actions and rewards in an environment", "Grouping unlabeled customer records", "Manually coding every if-else rule", "Compressing text documents"],
+                    a: 0
+                },
+                {
+                    q: "What does RAG (Retrieval-Augmented Generation) do for an LLM?",
+                    o: ["Retrieves relevant external documents to ground AI answers", "Reduces screen brightness", "Replaces HTML with SQL", "Removes all model weights"],
+                    a: 0
+                },
+                {
+                    q: "Which algorithm predicts a binary class probability (e.g., spam vs not spam)?",
+                    o: ["Logistic Regression", "K-Means", "PCA", "Apriori"],
+                    a: 0
+                },
+                {
+                    q: "What is feature scaling (normalization/standardization) used for?",
+                    o: ["Bringing numerical features onto a comparable range", "Encrypting user passwords", "Creating HTML forms", "Backing up cloud servers"],
+                    a: 0
+                },
+                {
+                    q: "What is a 'hallucination' in Generative AI?",
+                    o: ["When a model outputs plausible-sounding but factually false information", "A GPU hardware failure", "A syntax error in Python", "A slow internet connection"],
+                    a: 0
+                },
+                {
+                    q: "Which hardware component accelerates matrix multiplications in deep learning?",
+                    o: ["GPU / TPU", "Sound Card", "Optical Drive", "Ethernet Port"],
+                    a: 0
+                },
+                {
+                    q: "What does a confusion matrix display?",
+                    o: ["True positives, false positives, true negatives, and false negatives", "Network latency over time", "Database table schemas", "CSS box-model dimensions"],
+                    a: 0
+                },
+                {
+                    q: "Which practice helps ensure ethical AI development?",
+                    o: ["Checking datasets for bias, ensuring transparency, and protecting user privacy", "Training on private passwords without consent", "Hiding all model limitations", "Skipping validation testing"],
+                    a: 0
+                }
+            ],
+            database: [
+                {
+                    q: "Which SQL statement is used to retrieve data from a database table?",
+                    o: ["GET", "FETCH", "SELECT", "READ"],
+                    a: 2
+                },
+                {
+                    q: "What is the main purpose of a Primary Key?",
+                    o: ["To uniquely identify each row in a table", "To store large binary files", "To sort results alphabetically", "To connect to CSS files"],
+                    a: 0
+                },
+                {
+                    q: "Which SQL constraint links a column in one table to the Primary Key of another table?",
+                    o: ["UNIQUE", "CHECK", "FOREIGN KEY", "DEFAULT"],
+                    a: 2
+                },
+                {
+                    q: "What is database normalization primarily designed to reduce?",
+                    o: ["CPU clock speed", "Data redundancy and update anomalies", "Network bandwidth", "Screen resolution"],
+                    a: 1
+                },
+                {
+                    q: "Which SQL command removes all rows AND the table structure itself?",
+                    o: ["DELETE TABLE", "DROP TABLE", "CLEAR TABLE", "REMOVE ROWS"],
+                    a: 1
+                },
+                {
+                    q: "What do the ACID properties stand for in database transactions?",
+                    o: ["Atomicity, Consistency, Isolation, Durability", "Access, Control, Index, Data", "Async, Cache, Input, Disk", "Array, Class, Integer, Double"],
+                    a: 0
+                },
+                {
+                    q: "Which SQL clause sorts query results in ascending or descending order?",
+                    o: ["GROUP BY", "SORT", "ORDER BY", "ARRANGE"],
+                    a: 2
+                },
+                {
+                    q: "Why are indexes created on database columns?",
+                    o: ["To speed up search and query lookups", "To encrypt passwords", "To delete duplicate tables", "To format dates as strings"],
+                    a: 0
+                },
+                {
+                    q: "Which SQL command modifies existing records in a table?",
+                    o: ["MODIFY", "CHANGE", "UPDATE", "ALTER ROW"],
+                    a: 2
+                },
+                {
+                    q: "Which of the following is a NoSQL document database?",
+                    o: ["PostgreSQL", "MySQL", "MongoDB", "SQLite"],
+                    a: 2
+                },
+                {
+                    q: "What does parameterized querying (prepared statements) prevent?",
+                    o: ["SQL Injection attacks", "CSS layout bugs", "Slow Wi-Fi", "Browser popups"],
+                    a: 0
+                },
+                {
+                    q: "Which SQL statement adds a new row into a table?",
+                    o: ["ADD INTO", "INSERT INTO", "CREATE ROW", "APPEND"],
+                    a: 1
+                },
+                {
+                    q: "In an ER (Entity-Relationship) diagram, what do rectangles usually represent?",
+                    o: ["Entities (Tables)", "Relationships", "Attributes", "Primary Keys only"],
+                    a: 0
+                },
+                {
+                    q: "Which JOIN returns only the rows that have matching values in both tables?",
+                    o: ["LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "FULL OUTER JOIN"],
+                    a: 2
+                },
+                {
+                    q: "What does ROLLBACK do inside a database transaction?",
+                    o: ["Permanently saves all changes", "Undoes uncommitted changes in the current transaction", "Deletes the database file", "Restarts the server"],
+                    a: 1
+                },
+                {
+                    q: "Which SQL statement changes the structure of an existing table (e.g., adding a column)?",
+                    o: ["UPDATE TABLE", "ALTER TABLE", "EDIT TABLE", "MODIFY SCHEMA"],
+                    a: 1
+                },
+                {
+                    q: "What is First Normal Form (1NF)?",
+                    o: ["Each column holds atomic (single) values with no repeating groups", "Every table has only 1 row", "All columns are strings", "Foreign keys are forbidden"],
+                    a: 0
+                },
+                {
+                    q: "Which SQL aggregate function returns the average value of a numeric column?",
+                    o: ["MEAN()", "AVG()", "MEDIAN()", "SUM()"],
+                    a: 1
+                },
+                {
+                    q: "Which database runs serverless as a single file on disk and is built into Python?",
+                    o: ["Oracle", "SQLite", "SQL Server", "Cassandra"],
+                    a: 1
+                },
+                {
+                    q: "What does COMMIT do at the end of a transaction?",
+                    o: ["Makes all transaction changes permanent", "Cancels the query", "Clears table indexes", "Logs out the user"],
+                    a: 0
+                }
+            ],
+            security: [
+                {
+                    q: "What does the CIA triad in cybersecurity stand for?",
+                    o: ["Confidentiality, Integrity, Availability", "Control, Identity, Access", "Cipher, Internet, Authentication", "Code, Input, Audit"],
+                    a: 0
+                },
+                {
+                    q: "How should user passwords be stored in a web application database?",
+                    o: ["In plain text", "Encrypted with a reversible Base64 string", "Hashed using a strong salted hashing algorithm (e.g., Argon2/bcrypt/PBKDF2)", "Stored in HTML comments"],
+                    a: 2
+                },
+                {
+                    q: "What does HTTPS use to encrypt traffic between browser and server?",
+                    o: ["FTP", "TLS / SSL", "SMTP", "ICMP"],
+                    a: 1
+                },
+                {
+                    q: "What is Phishing?",
+                    o: ["Tricking users via fake emails or sites into revealing sensitive credentials", "Scanning local ports for updates", "Compressing network logs", "Sorting firewall rules"],
+                    a: 0
+                },
+                {
+                    q: "What is Cross-Site Scripting (XSS)?",
+                    o: ["Injecting malicious scripts into trusted web pages viewed by other users", "Running SQL queries inside Python", "Encrypting a hard drive", "Using two monitors"],
+                    a: 0
+                },
+                {
+                    q: "What is the Principle of Least Privilege?",
+                    o: ["Giving every user admin rights", "Giving users/processes only the minimum access needed for their task", "Sharing one password across a team", "Disabling all logins"],
+                    a: 1
+                },
+                {
+                    q: "What does Multi-Factor Authentication (MFA) require?",
+                    o: ["Two or more independent verification factors (e.g., password + OTP/authenticator)", "Writing your password twice", "Using a longer username", "Clearing browser cookies"],
+                    a: 0
+                },
+                {
+                    q: "What is the primary role of a firewall?",
+                    o: ["Monitoring and filtering incoming/outgoing network traffic based on security rules", "Increasing CPU speed", "Formatting SQL tables", "Creating PDF resumes"],
+                    a: 0
+                },
+                {
+                    q: "What is SQL Injection?",
+                    o: ["Inserting malicious SQL through untrusted user input to manipulate a database", "Backing up tables with mysqldump", "Adding indexes to a table", "Connecting Flask to SQLite"],
+                    a: 0
+                },
+                {
+                    q: "Which organization publishes the widely used Top 10 web application security risks?",
+                    o: ["W3C", "OWASP", "IEEE", "ICANN"],
+                    a: 1
+                },
+                {
+                    q: "What is the difference between hashing and encryption?",
+                    o: ["Hashing is one-way; encryption is reversible with a key", "Encryption cannot be decrypted", "Hashing makes files larger", "They are identical"],
+                    a: 0
+                },
+                {
+                    q: "What does a VPN (Virtual Private Network) provide?",
+                    o: ["An encrypted tunnel for network traffic over untrusted networks", "Unlimited cloud storage", "Faster HTML rendering", "Automatic Python syntax checking"],
+                    a: 0
+                },
+                {
+                    q: "What is a DDoS (Distributed Denial of Service) attack?",
+                    o: ["Overwhelming a target server with massive traffic from many sources to make it unavailable", "Guessing a single user's PIN", "Renaming local files", "Updating an OS kernel"],
+                    a: 0
+                },
+                {
+                    q: "Why should API keys and secrets be stored in environment variables rather than source code?",
+                    o: ["To prevent leaking credentials in version control like GitHub", "Because Python cannot read strings in .py files", "To make HTML load faster", "To disable HTTPS"],
+                    a: 0
+                },
+                {
+                    q: "What does the HttpOnly flag on a session cookie protect against?",
+                    o: ["JavaScript (e.g., XSS) reading the session cookie", "Users bookmarking pages", "Server restarts", "CSS styling changes"],
+                    a: 0
+                },
+                {
+                    q: "What is CSRF (Cross-Site Request Forgery)?",
+                    o: ["Tricking an authenticated user's browser into sending an unintended request to a trusted site", "Checking SSL certificate expiry", "Backing up database logs", "Hashing passwords with SHA-256"],
+                    a: 0
+                },
+                {
+                    q: "What is Ransomware?",
+                    o: ["Malware that encrypts files and demands payment for decryption", "An antivirus scanner", "A password manager", "A Python linter"],
+                    a: 0
+                },
+                {
+                    q: "What does 'Zero Trust' security assume?",
+                    o: ["Never trust by default—always verify identity and authorization for every request", "All internal network traffic is safe", "Passwords never expire", "Firewalls replace authentication"],
+                    a: 0
+                },
+                {
+                    q: "Why is keeping software dependencies updated important for security?",
+                    o: ["Updates patch known vulnerabilities (CVEs)", "Updates change font colors", "Updates remove the need for HTTPS", "Updates delete user accounts"],
+                    a: 0
+                },
+                {
+                    q: "What is ethical hacking / authorized penetration testing?",
+                    o: ["Testing systems with explicit permission to find and fix vulnerabilities", "Accessing any public server without permission", "Sharing leaked passwords online", "Disabling server logging"],
+                    a: 0
+                }
+            ]
+        };
+
+        const subjectDetails = {
+            software: {
+                name: "Software Development",
+                career: "Software Developer 💻",
+                message: "Solid grasp of algorithms, OOP, Git, and software engineering principles."
+            },
+            web: {
+                name: "Web Development",
+                career: "Web Developer 🌐",
+                message: "Strong understanding of HTML, CSS, JavaScript, HTTP, and web architecture."
+            },
+            data: {
+                name: "Data Analytics",
+                career: "Data Analyst 📊",
+                message: "Good command of statistics, SQL analysis, Pandas, and data visualization."
+            },
+            ai: {
+                name: "Artificial Intelligence",
+                career: "AI / ML Developer 🤖",
+                message: "Strong foundation in machine learning, deep learning, NLP, and AI workflows."
+            },
+            database: {
+                name: "Database Management",
+                career: "Database Developer 🗄️",
+                message: "Solid knowledge of SQL, keys, normalization, transactions, and data modeling."
+            },
+            security: {
+                name: "Cyber Security",
+                career: "Cyber Security Professional 🔐",
+                message: "Great awareness of web security, encryption, authentication, and network defense."
+            }
+        };
+
+        let selectedQuestions = [];
+        let currentSubject = "software";
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // Fisher-Yates shuffle: randomizes the question order on every attempt.
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function generateQuestions() {
+            currentSubject = document.getElementById("subjectSelect").value;
+            const details = subjectDetails[currentSubject];
+            const container = document.getElementById("questions");
+
+            document.getElementById("result").classList.remove("show");
+            document.getElementById("assessmentForm").style.display = "block";
+            document.getElementById("subjectHeading").textContent =
+                details.name + " Assessment — 20 Questions";
+
+            // Every subject has 20 questions. Shuffle their order each time.
+            selectedQuestions = shuffleArray(subjectQuestions[currentSubject]);
+
+            container.innerHTML = "";
+
+            selectedQuestions.forEach((item, i) => {
+                const questionDiv = document.createElement("div");
+                questionDiv.className = "question";
+
+                let html = `
+                    <div class="question-top">
+                        <div class="question-number">${String(i + 1).padStart(2, "0")}</div>
+                        <span class="question-label">${escapeHtml(details.name)}</span>
+                    </div>
+                    <h3>${escapeHtml(item.q)}</h3>
+                    <p class="question-help">Select the best answer for this question.</p>
+                    <div class="options">
+                `;
+
+                item.o.forEach((option, index) => {
+                    html += `
+                        <label class="option">
+                            <input type="radio" name="q${i}" value="${index}" required>
+                            <span class="custom-radio"></span>
+                            <span class="option-text">${escapeHtml(option)}</span>
+                            <span class="option-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                        </label>
+                    `;
+                });
+
+                html += "</div>";
+                questionDiv.innerHTML = html;
+                container.appendChild(questionDiv);
+            });
+
+            document.getElementById("assessmentForm").reset();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateProgress() {
+            const answered = document.querySelectorAll(
+                '#questions input[type="radio"]:checked'
+            ).length;
+            const percentage = Math.round((answered / QUESTIONS_PER_TEST) * 100);
+
+            document.getElementById("progressText").innerText =
+                `Question ${answered} / ${QUESTIONS_PER_TEST}`;
+            document.getElementById("progress").style.width = percentage + "%";
+            document.getElementById("progressPercentage").innerText = percentage + "%";
+        }
+
+        document.addEventListener("change", function(event) {
+            if (event.target.matches('#questions input[type="radio"]')) {
+                updateProgress();
+            }
+        });
+
+        document.getElementById("subjectSelect").addEventListener("change", generateQuestions);
+
+        document.getElementById("assessmentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const answers = document.querySelectorAll(
+                '#questions input[type="radio"]:checked'
+            );
+
+            if (answers.length !== QUESTIONS_PER_TEST) {
+                alert("Please answer all 20 questions before submitting.");
+                return;
+            }
+
+            let correctCount = 0;
+            answers.forEach(answer => {
+                const qIndex = Number(answer.name.replace("q", ""));
+                const selectedIndex = Number(answer.value);
+                if (selectedQuestions[qIndex] && selectedIndex === selectedQuestions[qIndex].a) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = Math.round(
+                (correctCount / QUESTIONS_PER_TEST) * 100
+            );
+
+            const details = subjectDetails[currentSubject];
+            const performance = percentage >= 75
+                ? "Excellent Score!"
+                : (percentage >= 50 ? "Good Potential!" : "Keep Practicing!");
+
+            document.getElementById("score").innerText = `${correctCount} / ${QUESTIONS_PER_TEST} (${percentage}%)`;
+            document.getElementById("career").innerText = details.career;
+            document.getElementById("message").innerText =
+                `${performance} You answered ${correctCount} out of ${QUESTIONS_PER_TEST} correctly in ${details.name}. ${details.message}`;
+
+            fetch("/api/save-assessment", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    score: correctCount,
+                    total: QUESTIONS_PER_TEST,
+                    percentage: percentage,
+                    performance: performance,
+                    career: details.career
+                })
+            }).catch(() => {});
+
+            document.getElementById("result").classList.add("show");
+            document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("assessmentForm").style.display = "none";
+        });
+
+        // Start with the first subject. Selecting another subject or
+        // pressing Take Again generates the 20 questions in a new order.
+        generateQuestions();
+
+    </script>
+
+
+</body>
+
+</html>

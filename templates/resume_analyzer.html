@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analyzer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        h1, h2, h3 {
+            color: #1e293b;
+        }
+
+        .upload-box {
+            border: 2px dashed #2563eb;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        input[type="file"] {
+            margin: 20px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 50px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #e0edff;
+            color: #1d4ed8;
+            padding: 8px 14px;
+            margin: 5px;
+            border-radius: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            background: #475569;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📄 Resume Analyzer</h1>
+    <p>Upload your PDF, DOCX, or TXT resume and get an instant analysis</p>
+</header>
+
+<div class="container">
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+    <div class="error">
+        ❌ {{ error }}
+    </div>
+    {% endif %}
+
+
+    <!-- UPLOAD FORM -->
+    <div class="card">
+
+        <h2>Upload Your Resume</h2>
+
+        <form
+            action="{{ url_for('resume_analyzer') }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="upload-box">
+
+                <p>📄 Select your resume (PDF, DOCX, or TXT)</p>
+
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf,.docx,.txt,application/pdf"
+                    required
+                >
+
+                <br>
+
+                <button type="submit">
+                    🔍 Analyze Resume
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- RESULT -->
+    {% if analyzed %}
+
+    <div class="card">
+
+        <h2>📊 Resume Analysis Result</h2>
+
+        <p>Your Resume Score:</p>
+
+        <div class="score">
+            {{ score }}/100
+        </div>
+
+        <hr>
+
+        <h3>🎯 Recommended Career</h3>
+
+        <div class="success">
+            {{ career }}
+        </div>
+
+
+        <h3>💻 Skills Detected</h3>
+
+        {% if skills %}
+
+            {% for skill in skills %}
+
+                <span class="skill">
+                    {{ skill }}
+                </span>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No technical skills detected.</p>
+
+        {% endif %}
+
+
+        <h3>📝 Resume Information</h3>
+
+        <p>
+            Word Count:
+            <b>{{ word_count }}</b>
+        </p>
+
+
+        <h3>🚀 Suggestions</h3>
+
+        <ul>
+
+            {% for suggestion in suggestions %}
+
+                <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+
+    <a class="back" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

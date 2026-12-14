@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Preparation - Dashboard</title>
+
+    <style>
+        /* =========================
+           GLOBAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.18), transparent 25%),
+                radial-gradient(circle at 90% 10%, rgba(255, 0, 153, 0.20), transparent 25%),
+                radial-gradient(circle at 80% 90%, rgba(120, 0, 255, 0.22), transparent 30%),
+                linear-gradient(135deg, #080b2a, #11134b 45%, #210b42);
+
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           ANIMATED BACKGROUND
+        ========================== */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: float 8s infinite alternate ease-in-out;
+        }
+
+        body::before {
+            background: #00eaff;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #ff00cc;
+            bottom: -120px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(60px, 40px);
+            }
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            width: 100%;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(10, 10, 50, 0.75);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 800;
+
+            background: linear-gradient(90deg,
+                    #00f2ff,
+                    #8b5cf6,
+                    #ff3cac);
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-icon {
+            margin-right: 8px;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+
+            padding: 10px 20px;
+            border-radius: 30px;
+
+            background: linear-gradient(135deg,
+                    #ff416c,
+                    #ff4b2b);
+
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.35);
+
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.55);
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================== */
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto 60px;
+        }
+
+        /* =========================
+           WELCOME SECTION
+        ========================== */
+
+        .welcome {
+            position: relative;
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(0, 234, 255, 0.15),
+                    rgba(139, 92, 246, 0.18),
+                    rgba(255, 60, 172, 0.15));
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.25);
+
+            margin-bottom: 35px;
+
+            overflow: hidden;
+        }
+
+        .welcome::after {
+            content: "AI";
+            position: absolute;
+
+            right: 40px;
+            top: 15px;
+
+            font-size: 100px;
+            font-weight: 900;
+
+            color: rgba(255, 255, 255, 0.04);
+        }
+
+        .welcome h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+
+            background: linear-gradient(90deg,
+                    #00f2ff,
+                    #ffffff,
+                    #ff69c7);
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome p {
+            font-size: 16px;
+            color: #d9dcff;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .email {
+            display: inline-block;
+            margin-top: 5px;
+
+            color: #00eaff;
+            font-weight: 600;
+        }
+
+        /* =========================
+           DASHBOARD TITLE
+        ========================== */
+
+        .dashboard-title {
+            text-align: center;
+            margin: 25px 0;
+
+            font-size: 30px;
+            font-weight: 800;
+
+            background: linear-gradient(90deg,
+                    #00eaff,
+                    #a855f7,
+                    #ff4ecd);
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* =========================
+           CARDS
+        ========================== */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            position: relative;
+
+            min-height: 260px;
+            padding: 30px;
+
+            text-align: center;
+
+            border-radius: 22px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.25);
+
+            overflow: hidden;
+
+            transition:
+                transform 0.35s,
+                box-shadow 0.35s,
+                border 0.35s;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            top: -80px;
+            right: -70px;
+
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+
+            border-color: rgba(255, 255, 255, 0.4);
+
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.4),
+                0 0 25px rgba(0, 234, 255, 0.15);
+        }
+
+        /* CARD ICON */
+
+        .icon {
+            width: 70px;
+            height: 70px;
+
+            margin: 0 auto 18px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 20px;
+
+            font-size: 35px;
+
+            background: linear-gradient(135deg,
+                    #00eaff,
+                    #7c3aed);
+
+            box-shadow:
+                0 8px 25px rgba(0, 234, 255, 0.25);
+
+            transition: 0.3s;
+        }
+
+        .card:hover .icon {
+            transform: rotate(8deg) scale(1.1);
+        }
+
+        /* Different card colors */
+
+        .card:nth-child(1) .icon {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+        }
+
+        .card:nth-child(2) .icon {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+        }
+
+        .card:nth-child(3) .icon {
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+        }
+
+        .card:nth-child(4) .icon {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+        }
+
+        .card:nth-child(5) .icon {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+        }
+
+        .card:nth-child(6) .icon {
+            background: linear-gradient(135deg, #fc00ff, #00dbde);
+        }
+
+        /* CARD TEXT */
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+
+            color: #ffffff;
+        }
+
+        .card p {
+            color: #cbd0ff;
+            line-height: 1.6;
+            min-height: 55px;
+            font-size: 15px;
+        }
+
+        /* =========================
+           BUTTON
+        ========================== */
+
+        .card a {
+            text-decoration: none;
+        }
+
+        button {
+            border: none;
+
+            margin-top: 18px;
+
+            padding: 12px 25px;
+
+            border-radius: 30px;
+
+            color: white;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            background: linear-gradient(135deg,
+                    #00c6ff,
+                    #7c3aed);
+
+            box-shadow:
+                0 7px 20px rgba(0, 198, 255, 0.25);
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 28px rgba(0, 198, 255, 0.45);
+        }
+
+        /* Individual buttons */
+
+        .card:nth-child(2) button {
+            background: linear-gradient(135deg, #8e2de2, #ff00cc);
+        }
+
+        .card:nth-child(3) button {
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+        }
+
+        .card:nth-child(4) button {
+            background: linear-gradient(135deg, #f7971e, #ff512f);
+        }
+
+        .card:nth-child(5) button {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+        }
+
+        .card:nth-child(6) button {
+            background: linear-gradient(135deg, #fc00ff, #00dbde);
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+
+            color: #aeb4e8;
+
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 950px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            header {
+                padding: 15px 20px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            .logout {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h2 {
+                font-size: 24px;
+            }
+
+            .dashboard-title {
+                font-size: 25px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <h1>
+            🤖 AI Career Preparation
+        </h1>
+
+        <a href="/logout" class="logout">
+            Logout 🚪
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <div class="container">
+
+        <!-- WELCOME -->
+
+        <div class="welcome">
+
+            <h2>
+                Welcome, {{ name }} 👋
+            </h2>
+
+            <p class="email">
+                📧 {{ email }}
+            </p>
+
+            <p>
+                🚀 Prepare for your dream career with
+                AI-powered learning tools, assessments,
+                interview preparation, resume analysis,
+                coding practice and personalized career guidance.
+            </p>
+
+        </div>
+
+
+        <h2 class="dashboard-title">
+            ✨ Your Career Dashboard ✨
+        </h2>
+
+
+        <!-- =========================
+             FEATURE CARDS
+        ========================== -->
+
+        <div class="cards">
+
+            <!-- 1. CAREER ASSESSMENT -->
+
+            <div class="card">
+
+                <div class="icon">
+                    💎
+                </div>
+
+                <h2>
+                    Career Assessment
+                </h2>
+
+                <p>
+                    Test your technical,
+                    aptitude and logical
+                    reasoning skills.
+                </p>
+
+                <a href="/assessment">
+                    <button type="button">
+                        Start Exam →
+                    </button>
+                </a>
+
+            </div>
+
+
+            <!-- 2. AI CAREER ASSISTANT -->
+
+            <div class="card">
+
+                <div class="icon">
+                    🤖
+                </div>
+
+                <h2>
+                    AI Career Assistant
+                </h2>
+
+                <p>
+                    Ask questions and get
+                    personalized career
+                    guidance using AI.
+                </p>
+
+                <a href="/ai-assistant">
+                    <button type="button">
+                        Open AI →
+                    </button>
+                </a>
+
+            </div>
+
+
+            <!-- 3. RESUME ANALYZER -->
+
+            <div class="card">
+
+                <div class="icon">
+                    📄
+                </div>
+
+                <h2>
+                    Resume Analyzer
+                </h2>
+
+                <p>
+                    Upload your resume and
+                    receive AI-powered suggestions
+                    for improvement.
+                </p>
+
+                <a href="/resume-analyzer">
+                    <button type="button">
+                        Analyze Resume →
+                    </button>
+                </a>
+
+            </div>
+
+
+            <!-- 4. INTERVIEW -->
+
+            <div class="card">
+
+                <div class="icon">
+                    🎤
+                </div>
+
+                <h2>
+                    Interview Preparation
+                </h2>
+
+                <p>
+                    Practice technical and HR
+                    interview questions and
+                    improve your confidence.
+                </p>
+
+                <a href="/interview">
+                    <button type="button">
+                        Start Interview →
+                    </button>
+                </a>
+
+            </div>
+
+
+            <!-- 5. CAREER RECOMMENDATIONS -->
+
+            <div class="card">
+
+                <div class="icon">
+                    🚀
+                </div>
+
+                <h2>
+                    Career Recommendations
+                </h2>
+
+                <p>
+                    Discover suitable career paths
+                    based on your skills,
+                    interests and goals.
+                </p>
+
+                <a href="/career">
+                    <button type="button">
+                        Explore Careers →
+                    </button>
+                </a>
+
+            </div>
+
+
+            <!-- 6. CODING PRACTICE -->
+
+            <div class="card">
+
+                <div class="icon">
+                    💻
+                </div>
+
+                <h2>
+                    Coding Practice
+                </h2>
+
+                <p>
+                    Practice Python, Java,
+                    JavaScript, SQL, HTML,
+                    CSS and more.
+                </p>
+
+                <a href="/coding-practice">
+                    <button type="button">
+                        Start Coding →
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        🚀 AI Career Preparation System
+        <br>
+        Learn • Practice • Prepare • Succeed
+
+    </footer>
+
+</body>
+
+</html>

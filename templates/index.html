@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Preparation System</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         BACKGROUND DECORATION
+    =========================================== -->
+
+    <div class="background-shapes">
+        <div class="shape shape-one"></div>
+        <div class="shape shape-two"></div>
+        <div class="shape shape-three"></div>
+    </div>
+
+
+    <!-- ==========================================
+         NAVBAR
+    =========================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <div class="logo-icon">AI</div>
+
+                <div class="logo-text">
+                    <span>AI Career</span>
+                    <strong>Preparation</strong>
+                </div>
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#about">About</a>
+
+            </nav>
+
+
+            <div class="nav-buttons">
+
+                {% if logged_in %}
+                <a href="/dashboard" class="nav-register">
+                    Dashboard
+                </a>
+
+                <a href="/logout" class="nav-login">
+                    Logout
+                </a>
+                {% else %}
+                <a href="/login" class="nav-login">
+                    Login
+                </a>
+
+                <a href="/register" class="nav-register">
+                    Get Started
+                </a>
+                {% endif %}
+
+            </div>
+
+
+            <button class="menu-button" onclick="toggleMenu()">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         MOBILE MENU
+    =========================================== -->
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#about">About</a>
+
+        {% if logged_in %}
+        <a href="/dashboard" class="mobile-register">
+            Dashboard
+        </a>
+
+        <a href="/logout" class="mobile-login">
+            Logout
+        </a>
+        {% else %}
+        <a href="/login" class="mobile-login">
+            Login
+        </a>
+
+        <a href="/register" class="mobile-register">
+            Get Started
+        </a>
+        {% endif %}
+
+    </div>
+
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="hero-container">
+
+                <!-- LEFT -->
+
+                <div class="hero-content">
+
+                    <div class="badge">
+                        ✨ Smart Career Preparation Platform
+                    </div>
+
+
+                    <h1>
+                        Build Your
+                        <span>Future</span>
+                        With AI
+                    </h1>
+
+
+                    <p class="hero-description">
+
+                        AI Career Preparation System helps students
+                        discover career paths, improve coding skills,
+                        prepare for interviews, build resumes and learn
+                        with a personal AI assistant.
+
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="/register" class="hero-primary">
+                            🚀 Start Your Journey
+                        </a>
+
+                        <a href="/login" class="hero-secondary">
+                            Login to Continue →
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-trust">
+
+                        <div class="trust-item">
+                            <span class="trust-icon">🎓</span>
+
+                            <div>
+                                <strong>Student Friendly</strong>
+                                <small>Made for learners</small>
+                            </div>
+                        </div>
+
+
+                        <div class="trust-item">
+                            <span class="trust-icon">🤖</span>
+
+                            <div>
+                                <strong>AI Powered</strong>
+                                <small>Personal guidance</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT -->
+
+                <div class="hero-visual">
+
+                    <div class="dashboard-card">
+
+                        <div class="dashboard-header">
+
+                            <div>
+                                <span class="small-label">
+                                    YOUR CAREER JOURNEY
+                                </span>
+
+                                <h3>
+                                    Student Dashboard
+                                </h3>
+                            </div>
+
+                            <div class="status-dot"></div>
+
+                        </div>
+
+
+                        <div class="progress-section">
+
+                            <div class="progress-title">
+
+                                <span>
+                                    Career Readiness
+                                </span>
+
+                                <strong>
+                                    78%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="progress-bar">
+
+                                <div class="progress-value"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="dashboard-grid">
+
+                            <div class="mini-card purple">
+
+                                <div class="mini-icon">
+                                    💻
+                                </div>
+
+                                <strong>8</strong>
+
+                                <span>
+                                    Coding Skills
+                                </span>
+
+                            </div>
+
+
+                            <div class="mini-card blue">
+
+                                <div class="mini-icon">
+                                    🎯
+                                </div>
+
+                                <strong>12</strong>
+
+                                <span>
+                                    Assessments
+                                </span>
+
+                            </div>
+
+
+                            <div class="mini-card pink">
+
+                                <div class="mini-icon">
+                                    🎤
+                                </div>
+
+                                <strong>15</strong>
+
+                                <span>
+                                    Interviews
+                                </span>
+
+                            </div>
+
+
+                            <div class="mini-card green">
+
+                                <div class="mini-icon">
+                                    📄
+                                </div>
+
+                                <strong>92%</strong>
+
+                                <span>
+                                    Resume Score
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="ai-message">
+
+                            <div class="ai-avatar">
+                                🤖
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    AI Career Assistant
+                                </strong>
+
+                                <p>
+                                    Keep learning! You're doing great.
+                                    Your next recommended skill is
+                                    Python & Machine Learning.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FLOATING CARDS -->
+
+                    <div class="floating-card floating-one">
+                        <span>🔥</span>
+                        <div>
+                            <strong>7 Day Streak</strong>
+                            <small>Keep going!</small>
+                        </div>
+                    </div>
+
+
+                    <div class="floating-card floating-two">
+                        <span>🏆</span>
+                        <div>
+                            <strong>Career Ready</strong>
+                            <small>Level Up</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             STATS
+        =========================================== -->
+
+        <section class="stats-section">
+
+            <div class="stats-container">
+
+                <div class="stat">
+                    <strong>10+</strong>
+                    <span>Career Skills</span>
+                </div>
+
+                <div class="stat">
+                    <strong>50+</strong>
+                    <span>Practice Topics</span>
+                </div>
+
+                <div class="stat">
+                    <strong>100+</strong>
+                    <span>Interview Questions</span>
+                </div>
+
+                <div class="stat">
+                    <strong>24/7</strong>
+                    <span>AI Assistance</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             FEATURES
+        =========================================== -->
+
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span class="section-tag">
+                    EVERYTHING YOU NEED
+                </span>
+
+                <h2>
+                    Your Complete
+                    <span>Career Toolkit</span>
+                </h2>
+
+                <p>
+                    Everything you need to prepare for your dream
+                    career, organized in one simple platform.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <!-- Feature 1 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon purple-icon">
+                        🤖
+                    </div>
+
+                    <h3>
+                        AI Career Assistant
+                    </h3>
+
+                    <p>
+                        Ask questions, get personalized guidance,
+                        learning plans and career advice from your
+                        AI assistant.
+                    </p>
+
+                    <a href="/ai-assistant">
+                        Explore AI Assistant →
+                    </a>
+
+                </div>
+
+
+                <!-- Feature 2 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon blue-icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        Coding Practice
+                    </h3>
+
+                    <p>
+                        Improve your programming skills with coding
+                        practice and technical problem solving.
+                    </p>
+
+                    <a href="/coding-practice">
+                        Start Coding →
+                    </a>
+
+                </div>
+
+
+                <!-- Feature 3 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon pink-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Career Recommendations
+                    </h3>
+
+                    <p>
+                        Discover career paths based on your skills,
+                        education, interests and goals.
+                    </p>
+
+                    <a href="/career">
+                        Find Your Career →
+                    </a>
+
+                </div>
+
+
+                <!-- Feature 4 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon orange-icon">
+                        📝
+                    </div>
+
+                    <h3>
+                        Skill Assessment
+                    </h3>
+
+                    <p>
+                        Test your knowledge and identify areas
+                        where you can improve.
+                    </p>
+
+                    <a href="/assessment">
+                        Take Assessment →
+                    </a>
+
+                </div>
+
+
+                <!-- Feature 5 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon green-icon">
+                        🎤
+                    </div>
+
+                    <h3>
+                        Interview Preparation
+                    </h3>
+
+                    <p>
+                        Prepare for technical and HR interviews
+                        with useful questions and answers.
+                    </p>
+
+                    <a href="/interview">
+                        Practice Interview →
+                    </a>
+
+                </div>
+
+
+                <!-- Feature 6 -->
+
+                <div class="feature-card">
+
+                    <div class="feature-icon cyan-icon">
+                        📄
+                    </div>
+
+                    <h3>
+                        Resume Analyzer
+                    </h3>
+
+                    <p>
+                        Improve your resume and make it more
+                        professional and career-ready.
+                    </p>
+
+                    <a href="/resume-analyzer">
+                        Analyze Resume →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             ROADMAP
+        =========================================== -->
+
+        <section class="roadmap-section" id="roadmap">
+
+            <div class="section-heading">
+
+                <span class="section-tag">
+                    SIMPLE PROCESS
+                </span>
+
+                <h2>
+                    Your Journey to
+                    <span>Career Success</span>
+                </h2>
+
+                <p>
+                    Follow a simple step-by-step journey from
+                    learning to becoming career ready.
+                </p>
+
+            </div>
+
+
+            <div class="roadmap">
+
+                <div class="roadmap-line"></div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        01
+                    </div>
+
+                    <div class="roadmap-content">
+
+                        <div class="roadmap-icon">
+                            👤
+                        </div>
+
+                        <h3>
+                            Create Your Profile
+                        </h3>
+
+                        <p>
+                            Tell us about your education, skills
+                            and career goals.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        02
+                    </div>
+
+                    <div class="roadmap-content">
+
+                        <div class="roadmap-icon">
+                            🧠
+                        </div>
+
+                        <h3>
+                            Assess Your Skills
+                        </h3>
+
+                        <p>
+                            Understand your strengths and identify
+                            the skills you need to improve.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        03
+                    </div>
+
+                    <div class="roadmap-content">
+
+                        <div class="roadmap-icon">
+                            🚀
+                        </div>
+
+                        <h3>
+                            Learn & Practice
+                        </h3>
+
+                        <p>
+                            Follow recommended learning paths,
+                            practice coding and build projects.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-item">
+
+                    <div class="roadmap-number">
+                        04
+                    </div>
+
+                    <div class="roadmap-content">
+
+                        <div class="roadmap-icon">
+                            🏆
+                        </div>
+
+                        <h3>
+                            Become Career Ready
+                        </h3>
+
+                        <p>
+                            Prepare your resume, practice interviews
+                            and confidently pursue your career.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             CTA
+        =========================================== -->
+
+        <section class="cta-section" id="about">
+
+            <div class="cta-content">
+
+                <div class="cta-icon">
+                    🚀
+                </div>
+
+                <h2>
+                    Ready to Build Your Future?
+                </h2>
+
+                <p>
+                    Start your personalized career preparation
+                    journey today. Learn smarter, practice better
+                    and achieve your goals.
+                </p>
+
+                <a href="/register" class="cta-button">
+                    Create Free Account →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <div class="logo">
+
+                    <div class="logo-icon">
+                        AI
+                    </div>
+
+                    <div class="logo-text">
+                        <span>AI Career</span>
+                        <strong>Preparation</strong>
+                    </div>
+
+                </div>
+
+                <p>
+                    Empowering students to learn, prepare
+                    and build successful careers with AI.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <div>
+
+                    <h4>Platform</h4>
+
+                    <a href="/career">
+                        Career Recommendation
+                    </a>
+
+                    <a href="/assessment">
+                        Assessment
+                    </a>
+
+                    <a href="/interview">
+                        Interview Preparation
+                    </a>
+
+                </div>
+
+
+                <div>
+
+                    <h4>Resources</h4>
+
+                    <a href="/coding-practice">
+                        Coding Practice
+                    </a>
+
+                    <a href="/resume-analyzer">
+                        Resume Analyzer
+                    </a>
+
+                    <a href="/ai-assistant">
+                        AI Assistant
+                    </a>
+
+                </div>
+
+
+                <div>
+
+                    <h4>Account</h4>
+
+                    <a href="/login">
+                        Login
+                    </a>
+
+                    <a href="/register">
+                        Register
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 AI Career Preparation System.
+                All rights reserved.
+            </p>
+
+            <p>
+                Built for students 🚀
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script>
+
+        function toggleMenu() {
+
+            const menu =
+                document.getElementById("mobileMenu");
+
+            menu.classList.toggle("show");
+
+        }
+
+
+        // Smooth scrolling
+
+        document.querySelectorAll(
+            'a[href^="#"]'
+        ).forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function(event) {
+
+                    const target =
+                        document.querySelector(
+                            this.getAttribute("href")
+                        );
+
+                    if (target) {
+
+                        event.preventDefault();
+
+                        target.scrollIntoView({
+                            behavior: "smooth"
+                        });
+
+                        document
+                            .getElementById("mobileMenu")
+                            .classList
+                            .remove("show");
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>

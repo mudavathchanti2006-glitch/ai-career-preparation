@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Preparation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            font-size: 17px;
+            margin-top: 10px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .top-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .category {
+            color: #2563eb;
+            margin-top: 35px;
+            border-left: 5px solid #2563eb;
+            padding-left: 12px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 22px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options label {
+            display: block;
+            background: #f8fafc;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+
+        .options label:hover {
+            background: #eff6ff;
+        }
+
+        .answer {
+            display: none;
+            background: #dcfce7;
+            color: #166534;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .answer-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .answer-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .submit-btn {
+            display: block;
+            margin: 35px auto;
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #15803d;
+        }
+
+        .result {
+            display: none;
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .score {
+            font-size: 45px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            text-decoration: none;
+            background: #475569;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .progress {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #2563eb;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎯 Interview Preparation</h1>
+    <p>Practice important interview questions and test your knowledge</p>
+</header>
+
+
+<div class="container">
+
+    <div class="top-card">
+
+        <h2>📚 Interview Question Bank</h2>
+
+        <p>
+            Total Questions: <b>50</b>
+        </p>
+
+        <p>
+            Categories:
+            <b>HR • Python • Java • SQL • Web Development • Technical</b>
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+    </div>
+
+
+    <div id="result" class="result">
+
+        <h2>🎉 Interview Test Completed!</h2>
+
+        <div class="score">
+            <span id="score">0</span>/50
+        </div>
+
+        <h3 id="message"></h3>
+
+        <button class="answer-btn" onclick="location.reload()">
+            🔄 Try Again
+        </button>
+
+    </div>
+
+
+    <form id="quizForm">
+
+
+        <!-- ================= HR QUESTIONS ================= -->
+
+        <h2 class="category">👨‍💼 HR Interview Questions</h2>
+
+
+        <div class="question-card">
+            <div class="question">
+                1. Tell me about yourself.
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    Introduce yourself and explain your education, skills and goals.
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    I don't know.
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    I have no skills.
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a1')">
+                Show Answer
+            </button>
+
+            <div id="a1" class="answer">
+                Answer: Introduce yourself and explain your education, skills, projects and career goals.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                2. What are your strengths?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    Problem solving and communication
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    Avoiding work
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    None
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a2')">
+                Show Answer
+            </button>
+
+            <div id="a2" class="answer">
+                Answer: Problem solving and communication.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                3. What are your weaknesses?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    I am working to improve my skills continuously.
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    I never learn.
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    I don't want to improve.
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a3')">
+                Show Answer
+            </button>
+
+            <div id="a3" class="answer">
+                Answer: Mention a genuine weakness and explain how you are improving it.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                4. Why should we hire you?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q4" value="a">
+                    Because I have relevant skills and a willingness to learn.
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="b">
+                    Because I need money.
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="c">
+                    I don't know.
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a4')">
+                Show Answer
+            </button>
+
+            <div id="a4" class="answer">
+                Answer: Highlight your relevant skills, projects, strengths and willingness to learn.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                5. Where do you see yourself in five years?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q5" value="a">
+                    As an experienced professional with strong technical skills.
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="b">
+                    I have no plans.
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="c">
+                    I don't know.
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a5')">
+                Show Answer
+            </button>
+
+            <div id="a5" class="answer">
+                Answer: Explain your career growth and professional goals.
+            </div>
+        </div>
+
+
+        <!-- ================= PYTHON ================= -->
+
+        <h2 class="category">🐍 Python Questions</h2>
+
+
+        <div class="question-card">
+            <div class="question">
+                6. What is Python?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q6" value="a">
+                    A high-level programming language
+                </label>
+
+                <label>
+                    <input type="radio" name="q6" value="b">
+                    An operating system
+                </label>
+
+                <label>
+                    <input type="radio" name="q6" value="c">
+                    A database
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a6')">
+                Show Answer
+            </button>
+
+            <div id="a6" class="answer">
+                Answer: A high-level programming language.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                7. Which symbol is used for comments in Python?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q7" value="a"> #
+                </label>
+
+                <label>
+                    <input type="radio" name="q7" value="b"> //
+                </label>
+
+                <label>
+                    <input type="radio" name="q7" value="c"> /*
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a7')">
+                Show Answer
+            </button>
+
+            <div id="a7" class="answer">
+                Answer: #
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                8. Which keyword is used to define a function in Python?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q8" value="a"> function
+                </label>
+
+                <label>
+                    <input type="radio" name="q8" value="b"> def
+                </label>
+
+                <label>
+                    <input type="radio" name="q8" value="c"> func
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a8')">
+                Show Answer
+            </button>
+
+            <div id="a8" class="answer">
+                Answer: def
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                9. Which data type stores True or False?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q9" value="a"> String
+                </label>
+
+                <label>
+                    <input type="radio" name="q9" value="b"> Boolean
+                </label>
+
+                <label>
+                    <input type="radio" name="q9" value="c"> List
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a9')">
+                Show Answer
+            </button>
+
+            <div id="a9" class="answer">
+                Answer: Boolean
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                10. Which function is used to display output in Python?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q10" value="a"> print()
+                </label>
+
+                <label>
+                    <input type="radio" name="q10" value="b"> display()
+                </label>
+
+                <label>
+                    <input type="radio" name="q10" value="c"> output()
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a10')">
+                Show Answer
+            </button>
+
+            <div id="a10" class="answer">
+                Answer: print()
+            </div>
+        </div>
+
+
+        <!-- ================= SQL ================= -->
+
+        <h2 class="category">🗄️ SQL & Database Questions</h2>
+
+
+        <div class="question-card">
+            <div class="question">
+                11. What does SQL stand for?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q11" value="a">
+                    Structured Query Language
+                </label>
+
+                <label>
+                    <input type="radio" name="q11" value="b">
+                    Simple Query Language
+                </label>
+
+                <label>
+                    <input type="radio" name="q11" value="c">
+                    System Query Language
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a11')">
+                Show Answer
+            </button>
+
+            <div id="a11" class="answer">
+                Answer: Structured Query Language.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                12. Which command is used to retrieve data from a table?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q12" value="a"> SELECT
+                </label>
+
+                <label>
+                    <input type="radio" name="q12" value="b"> INSERT
+                </label>
+
+                <label>
+                    <input type="radio" name="q12" value="c"> DELETE
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a12')">
+                Show Answer
+            </button>
+
+            <div id="a12" class="answer">
+                Answer: SELECT
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                13. Which command is used to add new data?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q13" value="a"> INSERT
+                </label>
+
+                <label>
+                    <input type="radio" name="q13" value="b"> SELECT
+                </label>
+
+                <label>
+                    <input type="radio" name="q13" value="c"> UPDATE
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a13')">
+                Show Answer
+            </button>
+
+            <div id="a13" class="answer">
+                Answer: INSERT
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                14. Which command removes a table?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q14" value="a"> DELETE
+                </label>
+
+                <label>
+                    <input type="radio" name="q14" value="b"> DROP
+                </label>
+
+                <label>
+                    <input type="radio" name="q14" value="c"> REMOVE
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a14')">
+                Show Answer
+            </button>
+
+            <div id="a14" class="answer">
+                Answer: DROP
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                15. Which database is commonly used with Flask?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q15" value="a"> SQLite
+                </label>
+
+                <label>
+                    <input type="radio" name="q15" value="b"> Photoshop
+                </label>
+
+                <label>
+                    <input type="radio" name="q15" value="c"> PowerPoint
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a15')">
+                Show Answer
+            </button>
+
+            <div id="a15" class="answer">
+                Answer: SQLite
+            </div>
+        </div>
+
+
+        <!-- ================= WEB ================= -->
+
+        <h2 class="category">🌐 Web Development Questions</h2>
+
+
+        <div class="question-card">
+            <div class="question">
+                16. What does HTML stand for?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q16" value="a">
+                    HyperText Markup Language
+                </label>
+
+                <label>
+                    <input type="radio" name="q16" value="b">
+                    HighText Machine Language
+                </label>
+
+                <label>
+                    <input type="radio" name="q16" value="c">
+                    Hyper Transfer Markup Language
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a16')">
+                Show Answer
+            </button>
+
+            <div id="a16" class="answer">
+                Answer: HyperText Markup Language.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                17. What is CSS used for?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q17" value="a">
+                    Styling web pages
+                </label>
+
+                <label>
+                    <input type="radio" name="q17" value="b">
+                    Creating databases
+                </label>
+
+                <label>
+                    <input type="radio" name="q17" value="c">
+                    Running servers
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a17')">
+                Show Answer
+            </button>
+
+            <div id="a17" class="answer">
+                Answer: Styling web pages.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                18. What is JavaScript used for?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q18" value="a">
+                    Adding interactivity to websites
+                </label>
+
+                <label>
+                    <input type="radio" name="q18" value="b">
+                    Only creating databases
+                </label>
+
+                <label>
+                    <input type="radio" name="q18" value="c">
+                    Only designing images
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a18')">
+                Show Answer
+            </button>
+
+            <div id="a18" class="answer">
+                Answer: Adding interactivity to websites.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                19. What is Flask?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q19" value="a">
+                    A Python web framework
+                </label>
+
+                <label>
+                    <input type="radio" name="q19" value="b">
+                    A database
+                </label>
+
+                <label>
+                    <input type="radio" name="q19" value="c">
+                    An operating system
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a19')">
+                Show Answer
+            </button>
+
+            <div id="a19" class="answer">
+                Answer: A Python web framework.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                20. Which HTML tag creates a hyperlink?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q20" value="a"> &lt;a&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q20" value="b"> &lt;p&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q20" value="c"> &lt;h1&gt;
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a20')">
+                Show Answer
+            </button>
+
+            <div id="a20" class="answer">
+                Answer: &lt;a&gt;
+            </div>
+        </div>
+
+
+        <!-- ================= TECHNICAL ================= -->
+
+        <h2 class="category">💻 General Technical Questions</h2>
+
+
+        <div class="question-card">
+            <div class="question">
+                21. What is a programming language?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q21" value="a">
+                    A language used to give instructions to a computer
+                </label>
+
+                <label>
+                    <input type="radio" name="q21" value="b">
+                    A database
+                </label>
+
+                <label>
+                    <input type="radio" name="q21" value="c">
+                    A browser
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a21')">
+                Show Answer
+            </button>
+
+            <div id="a21" class="answer">
+                Answer: A language used to give instructions to a computer.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                22. What is an algorithm?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q22" value="a">
+                    A step-by-step procedure for solving a problem
+                </label>
+
+                <label>
+                    <input type="radio" name="q22" value="b">
+                    A computer monitor
+                </label>
+
+                <label>
+                    <input type="radio" name="q22" value="c">
+                    A database table
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a22')">
+                Show Answer
+            </button>
+
+            <div id="a22" class="answer">
+                Answer: A step-by-step procedure for solving a problem.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                23. What is a database?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q23" value="a">
+                    An organized collection of data
+                </label>
+
+                <label>
+                    <input type="radio" name="q23" value="b">
+                    A programming language
+                </label>
+
+                <label>
+                    <input type="radio" name="q23" value="c">
+                    A web browser
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a23')">
+                Show Answer
+            </button>
+
+            <div id="a23" class="answer">
+                Answer: An organized collection of data.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                24. What is OOP?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q24" value="a">
+                    Object-Oriented Programming
+                </label>
+
+                <label>
+                    <input type="radio" name="q24" value="b">
+                    Online Operating Program
+                </label>
+
+                <label>
+                    <input type="radio" name="q24" value="c">
+                    Object Operating Process
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a24')">
+                Show Answer
+            </button>
+
+            <div id="a24" class="answer">
+                Answer: Object-Oriented Programming.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">
+                25. What is a variable?
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q25" value="a">
+                    A named storage location for data
+                </label>
+
+                <label>
+                    <input type="radio" name="q25" value="b">
+                    A computer
+                </label>
+
+                <label>
+                    <input type="radio" name="q25" value="c">
+                    A database
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a25')">
+                Show Answer
+            </button>
+
+            <div id="a25" class="answer">
+                Answer: A named storage location for data.
+            </div>
+        </div>
+
+
+        <!-- ================= MORE QUESTIONS ================= -->
+
+        <h2 class="category">🚀 More Interview Questions</h2>
+
+
+        <div class="question-card">
+            <div class="question">26. What is Git?</div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q26" value="a">
+                    Version control system
+                </label>
+
+                <label>
+                    <input type="radio" name="q26" value="b">
+                    Database
+                </label>
+
+                <label>
+                    <input type="radio" name="q26" value="c">
+                    Browser
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a26')">Show Answer</button>
+
+            <div id="a26" class="answer">
+                Answer: Version control system.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">27. What is GitHub?</div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q27" value="a">
+                    Platform for hosting and collaborating on code
+                </label>
+
+                <label>
+                    <input type="radio" name="q27" value="b">
+                    Operating system
+                </label>
+
+                <label>
+                    <input type="radio" name="q27" value="c">
+                    Database
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a27')">Show Answer</button>
+
+            <div id="a27" class="answer">
+                Answer: Platform for hosting and collaborating on code.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">28. What is an API?</div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q28" value="a">
+                    Application Programming Interface
+                </label>
+
+                <label>
+                    <input type="radio" name="q28" value="b">
+                    Application Program Internet
+                </label>
+
+                <label>
+                    <input type="radio" name="q28" value="c">
+                    Advanced Programming Input
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a28')">Show Answer</button>
+
+            <div id="a28" class="answer">
+                Answer: Application Programming Interface.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">29. What is debugging?</div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q29" value="a">
+                    Finding and fixing errors in a program
+                </label>
+
+                <label>
+                    <input type="radio" name="q29" value="b">
+                    Creating a database
+                </label>
+
+                <label>
+                    <input type="radio" name="q29" value="c">
+                    Designing hardware
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a29')">Show Answer</button>
+
+            <div id="a29" class="answer">
+                Answer: Finding and fixing errors in a program.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">30. What is software?</div>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="q30" value="a">
+                    A set of programs and instructions
+                </label>
+
+                <label>
+                    <input type="radio" name="q30" value="b">
+                    Only computer hardware
+                </label>
+
+                <label>
+                    <input type="radio" name="q30" value="c">
+                    A network cable
+                </label>
+            </div>
+
+            <button type="button" class="answer-btn"
+                onclick="showAnswer('a30')">Show Answer</button>
+
+            <div id="a30" class="answer">
+                Answer: A set of programs and instructions.
+            </div>
+        </div>
+
+
+        <!-- QUESTIONS 31-50 -->
+
+        <div class="question-card">
+            <div class="question">31. What is a compiler?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q31" value="a"> Translates source code into machine code</label>
+                <label><input type="radio" name="q31" value="b"> Creates images</label>
+                <label><input type="radio" name="q31" value="c"> Stores data</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a31')">Show Answer</button>
+
+            <div id="a31" class="answer">
+                Answer: Translates source code into machine code.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">32. What is a data structure?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q32" value="a"> A way of organizing data</label>
+                <label><input type="radio" name="q32" value="b"> A programming language</label>
+                <label><input type="radio" name="q32" value="c"> An operating system</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a32')">Show Answer</button>
+
+            <div id="a32" class="answer">
+                Answer: A way of organizing data.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">33. What is an array?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q33" value="a"> Collection of elements</label>
+                <label><input type="radio" name="q33" value="b"> Database</label>
+                <label><input type="radio" name="q33" value="c"> Browser</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a33')">Show Answer</button>
+
+            <div id="a33" class="answer">
+                Answer: Collection of elements.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">34. What is a loop?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q34" value="a"> Repeats a block of code</label>
+                <label><input type="radio" name="q34" value="b"> Deletes code</label>
+                <label><input type="radio" name="q34" value="c"> Creates hardware</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a34')">Show Answer</button>
+
+            <div id="a34" class="answer">
+                Answer: Repeats a block of code.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">35. What is an exception?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q35" value="a"> An error/event during program execution</label>
+                <label><input type="radio" name="q35" value="b"> A database</label>
+                <label><input type="radio" name="q35" value="c"> A variable</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a35')">Show Answer</button>
+
+            <div id="a35" class="answer">
+                Answer: An error/event during program execution.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">36. What is cloud computing?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q36" value="a"> Delivery of computing services over the internet</label>
+                <label><input type="radio" name="q36" value="b"> Computer repair</label>
+                <label><input type="radio" name="q36" value="c"> Offline storage only</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a36')">Show Answer</button>
+
+            <div id="a36" class="answer">
+                Answer: Delivery of computing services over the internet.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">37. What is cybersecurity?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q37" value="a"> Protection of systems and data from digital attacks</label>
+                <label><input type="radio" name="q37" value="b"> Web designing</label>
+                <label><input type="radio" name="q37" value="c"> Database creation only</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a37')">Show Answer</button>
+
+            <div id="a37" class="answer">
+                Answer: Protection of systems and data from digital attacks.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">38. What is machine learning?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q38" value="a"> A method where computers learn patterns from data</label>
+                <label><input type="radio" name="q38" value="b"> A database</label>
+                <label><input type="radio" name="q38" value="c"> A web browser</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a38')">Show Answer</button>
+
+            <div id="a38" class="answer">
+                Answer: A method where computers learn patterns from data.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">39. What is artificial intelligence?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q39" value="a"> Technology that enables machines to perform tasks requiring human-like intelligence</label>
+                <label><input type="radio" name="q39" value="b"> Only database technology</label>
+                <label><input type="radio" name="q39" value="c"> A programming editor</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a39')">Show Answer</button>
+
+            <div id="a39" class="answer">
+                Answer: Technology that enables machines to perform tasks requiring human-like intelligence.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">40. What is an operating system?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q40" value="a"> Software that manages computer hardware and resources</label>
+                <label><input type="radio" name="q40" value="b"> A database</label>
+                <label><input type="radio" name="q40" value="c"> A programming language</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a40')">Show Answer</button>
+
+            <div id="a40" class="answer">
+                Answer: Software that manages computer hardware and resources.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">41. What is networking?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q41" value="a"> Connecting computers and devices to communicate</label>
+                <label><input type="radio" name="q41" value="b"> Creating documents</label>
+                <label><input type="radio" name="q41" value="c"> Writing HTML only</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a41')">Show Answer</button>
+
+            <div id="a41" class="answer">
+                Answer: Connecting computers and devices to communicate.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">42. What is an IP address?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q42" value="a"> Address used to identify a device on a network</label>
+                <label><input type="radio" name="q42" value="b"> Password</label>
+                <label><input type="radio" name="q42" value="c"> File name</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a42')">Show Answer</button>
+
+            <div id="a42" class="answer">
+                Answer: Address used to identify a device on a network.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">43. What is HTTP?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q43" value="a"> HyperText Transfer Protocol</label>
+                <label><input type="radio" name="q43" value="b"> High Transfer Text Program</label>
+                <label><input type="radio" name="q43" value="c"> Hyper Tool Transfer Process</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a43')">Show Answer</button>
+
+            <div id="a43" class="answer">
+                Answer: HyperText Transfer Protocol.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">44. What is a server?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q44" value="a"> A computer/system that provides services or resources</label>
+                <label><input type="radio" name="q44" value="b"> A keyboard</label>
+                <label><input type="radio" name="q44" value="c"> A programming language</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a44')">Show Answer</button>
+
+            <div id="a44" class="answer">
+                Answer: A computer/system that provides services or resources.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">45. What is a framework?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q45" value="a"> A reusable structure for developing applications</label>
+                <label><input type="radio" name="q45" value="b"> A database table</label>
+                <label><input type="radio" name="q45" value="c"> A computer monitor</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a45')">Show Answer</button>
+
+            <div id="a45" class="answer">
+                Answer: A reusable structure for developing applications.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">46. What is testing?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q46" value="a"> Checking software for correctness and defects</label>
+                <label><input type="radio" name="q46" value="b"> Creating hardware</label>
+                <label><input type="radio" name="q46" value="c"> Installing Windows</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a46')">Show Answer</button>
+
+            <div id="a46" class="answer">
+                Answer: Checking software for correctness and defects.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">47. What is a project?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q47" value="a"> A planned piece of work designed to achieve a goal</label>
+                <label><input type="radio" name="q47" value="b"> Only a database</label>
+                <label><input type="radio" name="q47" value="c"> A keyboard</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a47')">Show Answer</button>
+
+            <div id="a47" class="answer">
+                Answer: A planned piece of work designed to achieve a goal.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">48. Why are projects important in interviews?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q48" value="a"> They demonstrate practical skills</label>
+                <label><input type="radio" name="q48" value="b"> They replace education</label>
+                <label><input type="radio" name="q48" value="c"> They are not important</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a48')">Show Answer</button>
+
+            <div id="a48" class="answer">
+                Answer: Projects demonstrate practical skills and problem-solving ability.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">49. What should you do if you don't know an interview answer?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q49" value="a"> Be honest and explain your approach to finding the answer</label>
+                <label><input type="radio" name="q49" value="b"> Give random information</label>
+                <label><input type="radio" name="q49" value="c"> Leave the interview</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a49')">Show Answer</button>
+
+            <div id="a49" class="answer">
+                Answer: Be honest and explain how you would find or learn the answer.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question">50. What is the most important thing during an interview?</div>
+
+            <div class="options">
+                <label><input type="radio" name="q50" value="a"> Preparation, confidence and clear communication</label>
+                <label><input type="radio" name="q50" value="b"> Giving random answers</label>
+                <label><input type="radio" name="q50" value="c"> Avoiding questions</label>
+            </div>
+
+            <button type="button" class="answer-btn" onclick="showAnswer('a50')">Show Answer</button>
+
+            <div id="a50" class="answer">
+                Answer: Preparation, confidence and clear communication.
+            </div>
+        </div>
+
+
+        <button type="button" class="submit-btn" onclick="calculateScore()">
+            ✅ Submit Interview Test
+        </button>
+
+    </form>
+
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+<script>
+
+function showAnswer(id) {
+
+    const answer = document.getElementById(id);
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+
+function updateInterviewProgress() {
+    const totalQuestions = 50;
+    let answered = 0;
+    for (let i = 1; i <= totalQuestions; i++) {
+        if (document.querySelector('input[name="q' + i + '"]:checked')) {
+            answered++;
+        }
+    }
+    const progress = (answered / totalQuestions) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+}
+
+document.getElementById("quizForm").addEventListener("change", function(event) {
+    if (event.target.type === "radio") {
+        updateInterviewProgress();
+    }
+});
+
+
+function calculateScore() {
+
+    let score = 0;
+
+    const totalQuestions = 50;
+
+    for (let i = 1; i <= totalQuestions; i++) {
+
+        const options = document.querySelectorAll('input[name="q' + i + '"]');
+        options.forEach(opt => {
+            opt.parentElement.style.borderColor = "#e2e8f0";
+            opt.parentElement.style.background = "#f8fafc";
+        });
+
+        const selected =
+            document.querySelector(
+                'input[name="q' + i + '"]:checked'
+            );
+
+        if (selected) {
+            if (selected.value === "a") {
+                score++;
+                selected.parentElement.style.borderColor = "#16a34a";
+                selected.parentElement.style.background = "#dcfce7";
+            } else {
+                selected.parentElement.style.borderColor = "#dc2626";
+                selected.parentElement.style.background = "#fee2e2";
+            }
+        }
+    }
+
+
+    document.getElementById("score").innerText = score;
+
+
+    let message = "";
+
+    if (score >= 45) {
+
+        message = "🏆 Excellent! You are very well prepared.";
+
+    } else if (score >= 35) {
+
+        message = "👏 Very Good! Keep practicing.";
+
+    } else if (score >= 25) {
+
+        message = "👍 Good! You need some more preparation.";
+
+    } else {
+
+        message = "📚 Keep practicing and improve your technical skills.";
+    }
+
+
+    document.getElementById("message").innerText = message;
+
+
+    document.getElementById("result").style.display = "block";
+
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+
+
+    let answered = 0;
+
+    for (let i = 1; i <= totalQuestions; i++) {
+
+        const selected =
+            document.querySelector(
+                'input[name="q' + i + '"]:checked'
+            );
+
+        if (selected) {
+            answered++;
+        }
+    }
+
+
+    const progress =
+        (answered / totalQuestions) * 100;
+
+    document.getElementById("progressBar").style.width =
+        progress + "%";
+}
+
+</script>
+
+</body>
+</html>

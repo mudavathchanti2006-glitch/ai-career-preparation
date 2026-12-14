@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendations | AI Career Preparation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc, #fdf2f8);
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 18px rgba(79, 70, 229, 0.25);
+        }
+
+        header h1 {
+            font-size: 22px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            color: #312e81;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #6366f1;
+        }
+
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 20px;
+        }
+
+        .chip {
+            border: 1.5px solid #c7d2fe;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chip.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            border: none;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-ai {
+            border: none;
+            background: linear-gradient(135deg, #db2777, #7c3aed);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover, .btn-ai:hover {
+            opacity: 0.92;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .career-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .career-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #1e1b4b;
+        }
+
+        .match-badge {
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .roadmap-list {
+            padding-left: 18px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .ai-output {
+            display: none;
+            margin-top: 18px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 18px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🚀 Career Recommendations</h1>
+    <div class="nav-actions">
+        <a href="/ai-assistant" class="nav-btn">🤖 AI Assistant</a>
+        <a href="/dashboard" class="nav-btn">Dashboard</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Welcome, {{ user.name }}! Find Your Best Career Path</h2>
+        <p class="subtitle">
+            Enter or select your current skills and interest area to see matched career paths, key skills to learn, and starter project ideas.
+        </p>
+
+        <div class="form-grid">
+            <div>
+                <label for="educationInput">Education</label>
+                <input type="text" id="educationInput" value="{{ user.education }}" placeholder="e.g. B.Tech CSE, BCA, B.Sc CS">
+            </div>
+            <div>
+                <label for="skillsInput">Your Skills (comma-separated)</label>
+                <input type="text" id="skillsInput" value="{{ user.skills }}" placeholder="e.g. Python, SQL, HTML, CSS">
+            </div>
+            <div>
+                <label for="goalInput">Career Interest / Goal</label>
+                <input type="text" id="goalInput" value="{{ user.career_goal }}" placeholder="e.g. AI Engineer, Web Developer">
+            </div>
+        </div>
+
+        <label>Quick-Add Popular Skills:</label>
+        <div class="skill-chips" id="skillChips">
+            <button type="button" class="chip" onclick="toggleSkill(this, 'Python')">Python</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'Java')">Java</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'JavaScript')">JavaScript</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'HTML')">HTML</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'CSS')">CSS</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'SQL')">SQL</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'Machine Learning')">Machine Learning</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'Data Analysis')">Data Analysis</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'Cyber Security')">Cyber Security</button>
+            <button type="button" class="chip" onclick="toggleSkill(this, 'Cloud')">Cloud</button>
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn-primary" onclick="updateRecommendations()">
+                🔍 Match Career Paths
+            </button>
+            <button type="button" class="btn-ai" id="aiAdviceBtn" onclick="getAiCareerAdvice()">
+                🤖 Get Personalized AI Advice
+            </button>
+        </div>
+
+        <div id="aiOutput" class="ai-output"></div>
+    </div>
+
+    <div class="career-grid" id="careerGrid"></div>
+</div>
+
+<script>
+const CAREER_PATHS = [
+    {
+        title: "🤖 AI / Machine Learning Engineer",
+        keywords: ["python", "machine learning", "ai", "data analysis", "deep learning", "nlp", "math"],
+        description: "Build intelligent systems, chatbots, recommendation engines, and predictive models.",
+        skills: ["Python", "NumPy & Pandas", "Scikit-learn", "PyTorch / TensorFlow", "LLM APIs"],
+        roadmap: [
+            "Master Python, data structures, and linear algebra basics.",
+            "Learn Pandas, Scikit-learn, and supervised/unsupervised ML.",
+            "Build an AI chatbot or resume matcher project and deploy with Flask."
+        ]
+    },
+    {
+        title: "🌐 Full-Stack Web Developer",
+        keywords: ["html", "css", "javascript", "react", "python", "flask", "django", "sql", "web"],
+        description: "Design responsive user interfaces and connect them to scalable backend APIs and databases.",
+        skills: ["HTML5 & CSS3", "JavaScript / React", "Python (Flask/Django) or Node.js", "SQL", "REST APIs"],
+        roadmap: [
+            "Build strong foundations in HTML, CSS, and modern JavaScript.",
+            "Create backend REST APIs with Flask or Express + SQLite/PostgreSQL.",
+            "Deploy a full-stack portfolio app with authentication."
+        ]
+    },
+    {
+        title: "💻 Software Engineer",
+        keywords: ["python", "java", "c++", "c", "git", "sql", "algorithms", "software"],
+        description: "Design, test, and maintain reliable software applications and backend systems.",
+        skills: ["Python or Java", "Data Structures & Algorithms", "OOP", "SQL", "Git & Testing"],
+        roadmap: [
+            "Pick one core language (Python or Java) and practice DSA daily.",
+            "Learn OOP design, unit testing, and Git workflows.",
+            "Build 2–3 clean backend or CLI/web projects on GitHub."
+        ]
+    },
+    {
+        title: "📊 Data Analyst",
+        keywords: ["sql", "excel", "python", "data analysis", "power bi", "tableau", "statistics", "data"],
+        description: "Analyze datasets, uncover trends, and turn raw data into clear business insights.",
+        skills: ["SQL", "Excel", "Python (Pandas)", "Power BI / Tableau", "Statistics"],
+        roadmap: [
+            "Learn SQL queries, joins, aggregations, and data cleaning.",
+            "Practice exploratory data analysis in Python (Pandas/Matplotlib).",
+            "Publish interactive dashboards analyzing real public datasets."
+        ]
+    },
+    {
+        title: "🔐 Cyber Security Analyst",
+        keywords: ["cyber security", "cybersecurity", "networking", "linux", "python", "security"],
+        description: "Protect applications, networks, and data from vulnerabilities and cyber threats.",
+        skills: ["Networking (TCP/IP)", "Linux", "OWASP Top 10", "Python Scripting", "Security Monitoring"],
+        roadmap: [
+            "Understand computer networks, HTTP, DNS, and Linux fundamentals.",
+            "Study OWASP Top 10 web vulnerabilities and secure coding.",
+            "Practice in authorized CTF labs (TryHackMe / Hack The Box)."
+        ]
+    },
+    {
+        title: "☁️ Cloud & DevOps Engineer",
+        keywords: ["cloud", "aws", "azure", "gcp", "docker", "linux", "python", "ci/cd"],
+        description: "Automate builds, containers, and cloud infrastructure for reliable deployments.",
+        skills: ["Linux & Bash", "Docker", "CI/CD (GitHub Actions)", "AWS / GCP / Azure", "Python"],
+        roadmap: [
+            "Learn Linux administration, networking, and Git.",
+            "Containerize a Flask/Node app using Docker.",
+            "Set up automated CI/CD tests and deploy to a cloud platform."
+        ]
+    }
+];
+
+function parseUserSkills() {
+    const raw = document.getElementById("skillsInput").value;
+    return raw.split(",").map(s => s.trim()).filter(Boolean);
+}
+
+function syncChips() {
+    const lowerSkills = parseUserSkills().map(s => s.toLowerCase());
+    document.querySelectorAll("#skillChips .chip").forEach(btn => {
+        const label = btn.textContent.trim().toLowerCase();
+        btn.classList.toggle("active", lowerSkills.includes(label));
+    });
+}
+
+function toggleSkill(btn, skill) {
+    const current = parseUserSkills();
+    const idx = current.findIndex(s => s.toLowerCase() === skill.toLowerCase());
+    if (idx >= 0) {
+        current.splice(idx, 1);
+    } else {
+        current.push(skill);
+    }
+    document.getElementById("skillsInput").value = current.join(", ");
+    syncChips();
+    updateRecommendations();
+}
+
+function updateRecommendations() {
+    syncChips();
+    const userSkills = parseUserSkills().map(s => s.toLowerCase());
+    const goal = document.getElementById("goalInput").value.toLowerCase();
+
+    const scored = CAREER_PATHS.map(career => {
+        let matches = 0;
+        career.keywords.forEach(kw => {
+            if (userSkills.some(s => s.includes(kw) || kw.includes(s))) {
+                matches += 2;
+            }
+            if (goal && goal.includes(kw)) {
+                matches += 2;
+            }
+        });
+        const percent = Math.min(98, Math.max(45, 45 + matches * 8));
+        return { career, matches, percent };
+    }).sort((a, b) => b.matches - a.matches);
+
+    const grid = document.getElementById("careerGrid");
+    grid.innerHTML = "";
+
+    scored.forEach(({ career, percent }) => {
+        const card = document.createElement("div");
+        card.className = "career-card";
+        card.innerHTML = `
+            <div class="career-top">
+                <div class="career-title">${career.title}</div>
+                <span class="match-badge">${percent}% Match</span>
+            </div>
+            <p style="color:#475569; font-size:14px; line-height:1.5;">${career.description}</p>
+            <div class="tags">
+                ${career.skills.map(s => `<span class="tag">${s}</span>`).join("")}
+            </div>
+            <strong style="font-size:13px; color:#312e81; margin-top:4px;">Starter Roadmap:</strong>
+            <ol class="roadmap-list">
+                ${career.roadmap.map(step => `<li>${step}</li>`).join("")}
+            </ol>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+async function getAiCareerAdvice() {
+    const btn = document.getElementById("aiAdviceBtn");
+    const out = document.getElementById("aiOutput");
+    const education = document.getElementById("educationInput").value.trim() || "Not specified";
+    const skills = document.getElementById("skillsInput").value.trim() || "Beginner";
+    const goal = document.getElementById("goalInput").value.trim() || "Exploring tech careers";
+
+    btn.disabled = true;
+    out.style.display = "block";
+    out.textContent = "🤖 Generating personalized AI career advice...";
+
+    const prompt = `Suggest the top 2 career paths for a student with Education: ${education}, Skills: ${skills}, Goal: ${goal}. Give a concise 3-step roadmap and 2 project ideas.`;
+
+    try {
+        const resp = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: prompt })
+        });
+        const data = await resp.json();
+        out.textContent = data.answer || data.error || "Could not generate AI advice.";
+    } catch (err) {
+        out.textContent = "⚠️ Could not reach the AI server. Make sure Flask is running.";
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+updateRecommendations();
+</script>
+
+</body>
+</html>

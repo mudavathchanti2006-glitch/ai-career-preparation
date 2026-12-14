@@ -1,0 +1,3046 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Assessment | AI Career Preparation System</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+        /* =====================================================
+   GLOBAL
+===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            color: #172033;
+
+            background:
+                linear-gradient(135deg,
+                    #f5f3ff,
+                    #eef7ff,
+                    #fff4fb);
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+   BACKGROUND CIRCLES
+===================================================== */
+
+        .bg-circle {
+            position: fixed;
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            opacity: 0.35;
+
+            z-index: -1;
+        }
+
+        .circle-1 {
+            width: 330px;
+            height: 330px;
+
+            background: #8b5cf6;
+
+            top: 80px;
+            left: -140px;
+        }
+
+        .circle-2 {
+            width: 350px;
+            height: 350px;
+
+            background: #06b6d4;
+
+            right: -150px;
+            top: 450px;
+        }
+
+        .circle-3 {
+            width: 300px;
+            height: 300px;
+
+            background: #f472b6;
+
+            bottom: -100px;
+            left: 35%;
+        }
+
+
+        /* =====================================================
+   NAVBAR
+===================================================== */
+
+        .navbar {
+
+            width: 100%;
+
+            min-height: 80px;
+
+            padding: 14px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: rgba(255, 255, 255, 0.92);
+
+            backdrop-filter: blur(20px);
+
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .brand-icon {
+
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 16px;
+
+            color: white;
+
+            font-size: 24px;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6,
+                    #ec4899);
+
+            box-shadow:
+                0 10px 25px rgba(99, 102, 241, 0.35);
+        }
+
+
+        .brand h1 {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            color: #1f2937;
+        }
+
+
+        .brand span {
+
+            display: block;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            color: #7c3aed;
+        }
+
+
+        /* DASHBOARD BUTTON */
+
+        .dashboard-btn {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 12px 20px;
+
+            border-radius: 13px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6);
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 10px 25px rgba(99, 102, 241, 0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .dashboard-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 35px rgba(99, 102, 241, 0.4);
+        }
+
+
+        /* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1150px;
+
+            margin: 35px auto 80px;
+        }
+
+
+        /* =====================================================
+   INTRO HERO
+===================================================== */
+
+        .intro {
+
+            display: grid;
+
+            grid-template-columns: 1fr 300px;
+
+            align-items: center;
+
+            gap: 40px;
+
+            padding: 45px;
+
+            border-radius: 30px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #4f46e5,
+                    #7c3aed 45%,
+                    #ec4899);
+
+            box-shadow:
+                0 25px 60px rgba(99, 102, 241, 0.3);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .intro::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            right: -120px;
+
+            top: -140px;
+        }
+
+
+        .intro::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 230px;
+            height: 230px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.07);
+
+            left: 35%;
+
+            bottom: -170px;
+        }
+
+
+        .intro-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .intro-icon {
+
+            width: 62px;
+            height: 62px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.17);
+
+            font-size: 28px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .mini-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.14);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.2);
+
+            font-size: 11px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .intro h2 {
+
+            font-size: 44px;
+
+            line-height: 1.15;
+
+            margin-bottom: 17px;
+
+            font-weight: 800;
+        }
+
+
+        .intro h2 span {
+
+            display: block;
+
+            color: #fde68a;
+        }
+
+
+        .intro p {
+
+            max-width: 650px;
+
+            color:
+                rgba(255, 255, 255, 0.88);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        /* INTRO FEATURES */
+
+        .intro-features {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 22px;
+        }
+
+
+        .intro-features div {
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255, 255, 255, 0.13);
+
+            font-size: 10px;
+
+            font-weight: 500;
+        }
+
+
+        .intro-features i {
+
+            color: #86efac;
+
+            margin-right: 4px;
+        }
+
+
+        /* =====================================================
+   HERO VISUAL
+===================================================== */
+
+        .intro-visual {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .visual-circle {
+
+            width: 245px;
+            height: 245px;
+
+            border-radius: 50%;
+
+            border:
+                2px dashed rgba(255, 255, 255, 0.45);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        .visual-icon {
+
+            width: 115px;
+            height: 115px;
+
+            border-radius: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(255, 255, 255, 0.18);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.3);
+
+            font-size: 55px;
+
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.15);
+
+            animation:
+                floating 3s ease-in-out infinite;
+        }
+
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+
+        .floating {
+
+            position: absolute;
+
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 14px;
+
+            color: white;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.2);
+
+            animation:
+                floating 3s ease-in-out infinite;
+        }
+
+
+        .f1 {
+
+            top: 0;
+
+            right: 15px;
+
+            background: #06b6d4;
+        }
+
+
+        .f2 {
+
+            right: -10px;
+
+            bottom: 35px;
+
+            background: #22c55e;
+        }
+
+
+        .f3 {
+
+            left: -10px;
+
+            bottom: 35px;
+
+            background: #f97316;
+        }
+
+
+        .f4 {
+
+            top: 30px;
+
+            left: 5px;
+
+            background: #ec4899;
+        }
+
+
+        /* =====================================================
+   INFORMATION CARDS
+===================================================== */
+
+        .info-cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-top: 25px;
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            border: 1px solid #edf0f7;
+
+            box-shadow:
+                0 10px 30px rgba(30, 41, 59, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .info-card:hover {
+
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 18px 35px rgba(30, 41, 59, 0.13);
+        }
+
+
+        .info-icon {
+
+            width: 50px;
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 15px;
+
+            color: white;
+
+            font-size: 19px;
+        }
+
+
+        .blue-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #3b82f6,
+                    #06b6d4);
+        }
+
+
+        .purple-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #8b5cf6,
+                    #6366f1);
+        }
+
+
+        .pink-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #ec4899,
+                    #f43f5e);
+        }
+
+
+        .green-card .info-icon {
+
+            background:
+                linear-gradient(135deg,
+                    #10b981,
+                    #22c55e);
+        }
+
+
+        .info-card strong {
+
+            display: block;
+
+            font-size: 18px;
+
+            color: #20263a;
+        }
+
+
+        .info-card span {
+
+            display: block;
+
+            color: #7b8295;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+   PROGRESS CARD
+===================================================== */
+
+        .progress-card {
+
+            margin-top: 25px;
+
+            padding: 24px;
+
+            border-radius: 20px;
+
+            background: white;
+
+            border:
+                1px solid #edf0f7;
+
+            box-shadow:
+                0 10px 35px rgba(30, 41, 59, 0.08);
+        }
+
+
+        .progress-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+
+        .progress-label {
+
+            color: #7c3aed;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .progress-label i {
+
+            margin-right: 5px;
+        }
+
+
+        .progress-header h3 {
+
+            margin-top: 5px;
+
+            font-size: 15px;
+        }
+
+
+        .progress-percentage {
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+            color: #7c3aed;
+        }
+
+
+        .progress-bar {
+
+            width: 100%;
+
+            height: 13px;
+
+            border-radius: 20px;
+
+            background: #ede9fe;
+
+            overflow: hidden;
+        }
+
+
+        .progress {
+
+            width: 0%;
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(90deg,
+                    #6366f1,
+                    #8b5cf6,
+                    #ec4899);
+
+            transition:
+                width 0.4s ease;
+        }
+
+
+        /* =====================================================
+   QUESTION CARD
+===================================================== */
+
+        .question {
+
+            margin-top: 25px;
+
+            padding: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.97);
+
+            border-radius: 22px;
+
+            border:
+                1px solid #e8eaf2;
+
+            box-shadow:
+                0 12px 35px rgba(30, 41, 59, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .question:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 18px 45px rgba(99, 102, 241, 0.13);
+        }
+
+
+        .question-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .question-number {
+
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 13px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #ec4899);
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        .question-label {
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            background: #f3e8ff;
+
+            color: #7c3aed;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+
+        .question h3 {
+
+            color: #20263a;
+
+            font-size: 18px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .question-help {
+
+            color: #8a91a3;
+
+            font-size: 11px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =====================================================
+   OPTIONS
+===================================================== */
+
+        .options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .option {
+
+            min-height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 16px;
+
+            border-radius: 14px;
+
+            background: #f8f9ff;
+
+            border:
+                2px solid transparent;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+
+        .option:hover {
+
+            background: #f1efff;
+
+            border-color: #c4b5fd;
+
+            transform: translateX(3px);
+        }
+
+
+        .option input {
+
+            display: none;
+        }
+
+
+        .custom-radio {
+
+            width: 20px;
+            height: 20px;
+
+            flex-shrink: 0;
+
+            border:
+                2px solid #c7cbd8;
+
+            border-radius: 50%;
+
+            position: relative;
+        }
+
+
+        .option input:checked+.custom-radio {
+
+            border-color: #7c3aed;
+
+            background: #7c3aed;
+        }
+
+
+        .option input:checked+.custom-radio::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            top: 4.5px;
+
+            left: 4.5px;
+        }
+
+
+        .option:has(input:checked) {
+
+            background: #f3e8ff;
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 8px 20px rgba(124, 58, 237, 0.12);
+        }
+
+
+        .option-text {
+
+            flex: 1;
+
+            color: #4d5569;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        .option:has(input:checked) .option-text {
+
+            color: #6d28d9;
+        }
+
+
+        .option-arrow {
+
+            color: #b1b6c5;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+   SUBMIT
+===================================================== */
+
+        .submit-btn {
+
+            width: 100%;
+
+            margin-top: 30px;
+
+            padding: 18px 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border: none;
+
+            border-radius: 15px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #4f46e5,
+                    #7c3aed,
+                    #ec4899);
+
+            font-family: inherit;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 15px 30px rgba(99, 102, 241, 0.3);
+
+            transition: 0.3s;
+        }
+
+
+        .submit-btn:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 40px rgba(99, 102, 241, 0.4);
+        }
+
+
+        .submit-btn span {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        /* =====================================================
+   RESULT
+===================================================== */
+
+        .result-card {
+
+            display: none;
+
+            margin-top: 35px;
+
+            padding: 45px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(135deg,
+                    white,
+                    #f8f5ff);
+
+            border:
+                1px solid #e7ddff;
+
+            text-align: center;
+
+            box-shadow:
+                0 25px 60px rgba(99, 102, 241, 0.15);
+
+            animation:
+                resultAppear 0.6s ease;
+        }
+
+
+        .result-card.show {
+
+            display: block;
+        }
+
+
+        @keyframes resultAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        .result-icon {
+
+            width: 82px;
+            height: 82px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 25px;
+
+            color: white;
+
+            font-size: 36px;
+
+            background:
+                linear-gradient(135deg,
+                    #f59e0b,
+                    #f97316,
+                    #ec4899);
+
+            box-shadow:
+                0 15px 30px rgba(249, 115, 22, 0.3);
+        }
+
+
+        .result-badge {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 7px 14px;
+
+            border-radius: 30px;
+
+            color: #15803d;
+
+            background: #dcfce7;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .result-card h2 {
+
+            margin-top: 12px;
+
+            font-size: 32px;
+
+            background:
+                linear-gradient(90deg,
+                    #6366f1,
+                    #ec4899);
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .result-description {
+
+            color: #7b8295;
+
+            font-size: 12px;
+        }
+
+
+        /* SCORE */
+
+        .score-box {
+
+            max-width: 300px;
+
+            margin: 25px auto 15px;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            background: #f3e8ff;
+        }
+
+
+        .score-box span {
+
+            color: #7c3aed;
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+
+        .score {
+
+            font-size: 55px;
+
+            font-weight: 800;
+
+            color: #7c3aed;
+        }
+
+
+        /* CAREER */
+
+        .career-box {
+
+            max-width: 600px;
+
+            margin: 15px auto;
+
+            padding: 20px;
+
+            border-radius: 20px;
+
+            background: #ecfdf5;
+
+            border:
+                1px solid #bbf7d0;
+        }
+
+
+        .career-box>span {
+
+            color: #15803d;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .career {
+
+            margin-top: 7px;
+
+            color: #166534;
+
+            font-size: 25px;
+
+            font-weight: 800;
+        }
+
+
+        /* MESSAGE */
+
+        .message-box {
+
+            max-width: 700px;
+
+            margin: 20px auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            text-align: left;
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            background: #eef2ff;
+        }
+
+
+        .message-box i {
+
+            width: 45px;
+            height: 45px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 13px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6);
+        }
+
+
+        .message-box p {
+
+            color: #596176;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        /* RESULT BUTTONS */
+
+        .result-actions {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+
+        .dashboard-result-btn,
+        .restart-btn {
+
+            padding: 12px 20px;
+
+            border-radius: 12px;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+
+        .dashboard-result-btn {
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    #6366f1,
+                    #8b5cf6);
+        }
+
+
+        .restart-btn {
+
+            color: #7c3aed;
+
+            background: #f3e8ff;
+
+            border: none;
+        }
+
+
+        .dashboard-result-btn:hover,
+        .restart-btn:hover {
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+   FOOTER
+===================================================== */
+
+        footer {
+
+            padding: 42px 20px;
+
+            text-align: center;
+
+            color: white;
+
+            background: #17152d;
+        }
+
+
+        .footer-logo {
+
+            font-size: 19px;
+
+            font-weight: 700;
+        }
+
+
+        .footer-logo i {
+
+            color: #a78bfa;
+
+            margin-right: 7px;
+        }
+
+
+        footer p {
+
+            margin-top: 7px;
+
+            color: #aaa7c4;
+
+            font-size: 11px;
+        }
+
+
+        .footer-line {
+
+            max-width: 450px;
+
+            height: 1px;
+
+            background: #37324e;
+
+            margin: 20px auto;
+        }
+
+
+        footer small {
+
+            color: #77738e;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+   TABLET
+===================================================== */
+
+        @media (max-width: 950px) {
+
+            .intro {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+            .intro-content {
+
+                display: flex;
+
+                flex-direction: column;
+
+                align-items: center;
+            }
+
+            .intro-visual {
+
+                margin-top: 20px;
+            }
+
+            .info-cards {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =====================================================
+   MOBILE
+===================================================== */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                padding:
+                    12px 20px;
+            }
+
+            .brand h1 {
+
+                font-size: 16px;
+            }
+
+            .brand span {
+
+                font-size: 8px;
+            }
+
+            .brand-icon {
+
+                width: 43px;
+                height: 43px;
+
+                font-size: 19px;
+            }
+
+            .dashboard-btn {
+
+                padding:
+                    10px 12px;
+
+                font-size: 11px;
+            }
+
+            .container {
+
+                width: 94%;
+
+                margin-top: 20px;
+            }
+
+            .intro {
+
+                padding:
+                    30px 20px;
+
+                border-radius: 23px;
+            }
+
+            .intro h2 {
+
+                font-size: 32px;
+            }
+
+            .intro p {
+
+                font-size: 12px;
+            }
+
+            .intro-features {
+
+                justify-content: center;
+            }
+
+            .info-cards {
+
+                grid-template-columns: 1fr;
+            }
+
+            .options {
+
+                grid-template-columns: 1fr;
+            }
+
+            .question {
+
+                padding:
+                    22px 17px;
+            }
+
+            .question h3 {
+
+                font-size: 15px;
+            }
+
+            .result-card {
+
+                padding:
+                    30px 18px;
+            }
+
+            .result-card h2 {
+
+                font-size: 27px;
+            }
+
+            .career {
+
+                font-size: 20px;
+            }
+
+            .result-actions {
+
+                flex-direction: column;
+            }
+
+            .dashboard-result-btn,
+            .restart-btn {
+
+                width: 100%;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND -->
+
+    <div class="bg-circle circle-1"></div>
+
+    <div class="bg-circle circle-2"></div>
+
+    <div class="bg-circle circle-3"></div>
+
+
+    <!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+            <div>
+
+                <h1>AI Career</h1>
+
+                <span>Preparation System</span>
+
+            </div>
+
+        </div>
+
+
+        <a href="/dashboard" class="dashboard-btn">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- =====================================================
+     MAIN
+===================================================== -->
+
+    <main class="container">
+
+
+        <!-- =====================================================
+     INTRO
+===================================================== -->
+
+        <section class="intro">
+
+
+            <div class="intro-content">
+
+                <div class="intro-icon">
+
+                    <i class="fa-solid fa-bullseye"></i>
+
+                </div>
+
+
+                <div class="mini-badge">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    AI Powered Assessment
+
+                </div>
+
+
+                <h2>
+
+                    Discover Your
+
+                    <span>Career Potential</span>
+
+                </h2>
+
+
+                <p>
+
+                    Answer questions based on your interests,
+                    technical knowledge, aptitude and logical thinking
+                    to discover the career path that best matches
+                    your profile.
+
+                </p>
+
+
+                <div class="intro-features">
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Technical Skills
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Aptitude
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Logical Reasoning
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Career Interests
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISUAL -->
+
+            <div class="intro-visual">
+
+                <div class="visual-circle">
+
+
+                    <div class="visual-icon">
+
+                        <i class="fa-solid fa-user-graduate"></i>
+
+                    </div>
+
+
+                    <div class="floating f1">
+
+                        <i class="fa-solid fa-code"></i>
+
+                    </div>
+
+
+                    <div class="floating f2">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+
+                    <div class="floating f3">
+
+                        <i class="fa-solid fa-robot"></i>
+
+                    </div>
+
+
+                    <div class="floating f4">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+     INFORMATION CARDS
+===================================================== -->
+
+        <section class="info-cards">
+
+
+            <div class="info-card blue-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>20</strong>
+
+                    <span>Questions / Test</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-card purple-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-database"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>10,000+</strong>
+
+                    <span>Question Variations</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-card pink-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>15 Min</strong>
+
+                    <span>Recommended Time</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-card green-card">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>6+</strong>
+
+                    <span>Career Paths</span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =====================================================
+     PROGRESS
+===================================================== -->
+
+        <section class="progress-card">
+
+
+            <div class="progress-header">
+
+
+                <div>
+
+                    <span class="progress-label">
+
+                        <i class="fa-solid fa-route"></i>
+
+                        Assessment Progress
+
+                    </span>
+
+
+                    <h3 id="progressText">
+
+                        Question 0 / 20
+
+                    </h3>
+
+                </div>
+
+
+                <div class="progress-percentage" id="progressPercentage">
+
+                    0%
+
+                </div>
+
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div class="progress" id="progress">
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =====================================================
+     QUESTIONS
+===================================================== -->
+
+        <form id="assessmentForm">
+
+
+            <div id="questions"></div>
+
+
+            <button type="submit" class="submit-btn">
+
+
+                <span>
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Submit Assessment
+
+                </span>
+
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+
+            </button>
+
+
+        </form>
+
+
+        <!-- =====================================================
+     RESULT
+===================================================== -->
+
+        <section id="result" class="result-card">
+
+
+            <div class="result-icon">
+
+                <i class="fa-solid fa-trophy"></i>
+
+            </div>
+
+
+            <div class="result-badge">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Assessment Completed
+
+            </div>
+
+
+            <h2>
+
+                🎉 Great Job!
+
+            </h2>
+
+
+            <p class="result-description">
+
+                Your assessment has been successfully completed.
+
+            </p>
+
+
+            <div class="score-box">
+
+                <span>
+
+                    Your Career Match Score
+
+                </span>
+
+
+                <div class="score" id="score">
+
+                    0%
+
+                </div>
+
+            </div>
+
+
+            <div class="career-box">
+
+                <span>
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Recommended Career
+
+                </span>
+
+
+                <div class="career" id="career">
+
+                    Software Developer 💻
+
+                </div>
+
+            </div>
+
+
+            <div class="message-box">
+
+                <i class="fa-solid fa-robot"></i>
+
+
+                <p id="message">
+
+                    Your results will appear here.
+
+                </p>
+
+            </div>
+
+
+            <div class="result-actions">
+
+
+                <a href="/dashboard" class="dashboard-result-btn">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+
+                <button type="button" onclick="generateQuestions()" class="restart-btn">
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                    Take Again
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+     FOOTER
+===================================================== -->
+
+    <footer>
+
+
+        <div class="footer-logo">
+
+            <i class="fa-solid fa-robot"></i>
+
+            AI Career Preparation System
+
+        </div>
+
+
+        <p>
+
+            Learn • Practice • Improve • Succeed
+
+        </p>
+
+
+        <div class="footer-line"></div>
+
+
+        <small>
+
+            © 2026 AI Career Preparation System
+
+        </small>
+
+
+    </footer>
+
+
+    <!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           SETTINGS
+        ===================================================== */
+
+        const TOTAL_QUESTIONS = 10000;
+
+        const QUESTIONS_PER_TEST = 20;
+
+
+        /* =====================================================
+           QUESTION DATABASE
+        ===================================================== */
+
+        const questionTemplates = [
+
+            {
+                question:
+                    "How interested are you in programming?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "software"
+            },
+
+
+            {
+                question:
+                    "How interested are you in creating websites?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "web"
+            },
+
+
+            {
+                question:
+                    "How interested are you in analyzing data?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "data"
+            },
+
+
+            {
+                question:
+                    "How interested are you in Artificial Intelligence?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "ai"
+            },
+
+
+            {
+                question:
+                    "How interested are you in database systems?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "database"
+            },
+
+
+            {
+                question:
+                    "How interested are you in cybersecurity?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "security"
+            },
+
+
+            {
+                question:
+                    "How much do you enjoy solving programming problems?",
+
+                options: [
+                    "Very Much",
+                    "Much",
+                    "Sometimes",
+                    "Not Much"
+                ],
+
+                career: "software"
+            },
+
+
+            {
+                question:
+                    "How much do you enjoy designing web pages?",
+
+                options: [
+                    "Very Much",
+                    "Much",
+                    "Sometimes",
+                    "Not Much"
+                ],
+
+                career: "web"
+            },
+
+
+            {
+                question:
+                    "How much do you enjoy working with numbers?",
+
+                options: [
+                    "Very Much",
+                    "Much",
+                    "Sometimes",
+                    "Not Much"
+                ],
+
+                career: "data"
+            },
+
+
+            {
+                question:
+                    "How interested are you in Machine Learning?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "ai"
+            },
+
+
+            {
+                question:
+                    "How interested are you in SQL?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "database"
+            },
+
+
+            {
+                question:
+                    "How interested are you in network security?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "security"
+            },
+
+
+            {
+                question:
+                    "How comfortable are you with logical thinking?",
+
+                options: [
+                    "Very Comfortable",
+                    "Comfortable",
+                    "Average",
+                    "Not Comfortable"
+                ],
+
+                career: "software"
+            },
+
+
+            {
+                question:
+                    "How interested are you in frontend development?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "web"
+            },
+
+
+            {
+                question:
+                    "How interested are you in statistics?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "data"
+            },
+
+
+            {
+                question:
+                    "How interested are you in building intelligent applications?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "ai"
+            },
+
+
+            {
+                question:
+                    "How interested are you in database design?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "database"
+            },
+
+
+            {
+                question:
+                    "How interested are you in ethical hacking?",
+
+                options: [
+                    "Very Interested",
+                    "Interested",
+                    "Not Sure",
+                    "Not Interested"
+                ],
+
+                career: "security"
+            }
+
+        ];
+
+
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
+
+        let selectedQuestions = [];
+
+
+        /* =====================================================
+           GENERATE QUESTIONS
+        ===================================================== */
+
+        function generateQuestions() {
+
+
+            const container =
+                document.getElementById("questions");
+
+
+            container.innerHTML = "";
+
+
+            selectedQuestions = [];
+
+
+            document.getElementById(
+                "result"
+            ).classList.remove("show");
+
+
+            for (
+                let i = 0;
+
+                i < QUESTIONS_PER_TEST;
+
+                i++
+            ) {
+
+
+                const template =
+                    questionTemplates[
+                    Math.floor(
+                        Math.random() *
+                        questionTemplates.length
+                    )
+                    ];
+
+
+                selectedQuestions.push(
+                    template
+                );
+
+
+                const questionDiv =
+                    document.createElement("div");
+
+
+                questionDiv.className =
+                    "question";
+
+
+                let html = `
+
+            <div class="question-top">
+
+                <div class="question-number">
+
+                    ${String(i + 1).padStart(2, "0")}
+
+                </div>
+
+
+                <span class="question-label">
+
+                    Career Assessment
+
+                </span>
+
+            </div>
+
+
+            <h3>
+
+                ${template.question}
+
+            </h3>
+
+
+            <p class="question-help">
+
+                Select the answer that best describes you.
+
+            </p>
+
+
+            <div class="options">
+
+        `;
+
+
+                template.options.forEach(
+                    (option, index) => {
+
+
+                        html += `
+
+                    <label class="option">
+
+                        <input
+                            type="radio"
+                            name="q${i}"
+                            value="${index}"
+                            required
+                        >
+
+
+                        <span class="custom-radio">
+
+                        </span>
+
+
+                        <span class="option-text">
+
+                            ${option}
+
+                        </span>
+
+
+                        <span class="option-arrow">
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </span>
+
+                    </label>
+
+                `;
+
+                    }
+                );
+
+
+                html += `
+
+            </div>
+
+        `;
+
+
+                questionDiv.innerHTML =
+                    html;
+
+
+                container.appendChild(
+                    questionDiv
+                );
+
+            }
+
+
+            updateProgress();
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        /* =====================================================
+           PROGRESS
+        ===================================================== */
+
+        function updateProgress() {
+
+
+            const answered =
+                document.querySelectorAll(
+                    'input[type="radio"]:checked'
+                ).length;
+
+
+            const percentage =
+                Math.round(
+                    (
+                        answered /
+                        QUESTIONS_PER_TEST
+                    ) * 100
+                );
+
+
+            document.getElementById(
+                "progressText"
+            ).innerText =
+                "Question " +
+                answered +
+                " / " +
+                QUESTIONS_PER_TEST;
+
+
+            document.getElementById(
+                "progress"
+            ).style.width =
+                percentage + "%";
+
+
+            document.getElementById(
+                "progressPercentage"
+            ).innerText =
+                percentage + "%";
+
+        }
+
+
+        /* =====================================================
+           RADIO CHANGE
+        ===================================================== */
+
+        document.addEventListener(
+            "change",
+            function (event) {
+
+
+                if (
+                    event.target.type === "radio"
+                ) {
+
+                    updateProgress();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           SUBMIT
+        ===================================================== */
+
+        document.getElementById(
+            "assessmentForm"
+        ).addEventListener(
+            "submit",
+            function (event) {
+
+
+                event.preventDefault();
+
+
+                const answers =
+                    document.querySelectorAll(
+                        'input[type="radio"]:checked'
+                    );
+
+
+                if (
+                    answers.length !==
+                    QUESTIONS_PER_TEST
+                ) {
+
+
+                    alert(
+                        "Please answer all 20 questions before submitting."
+                    );
+
+
+                    return;
+
+                }
+
+
+                let careerScores = {
+
+
+                    software: 0,
+
+                    web: 0,
+
+                    data: 0,
+
+                    ai: 0,
+
+                    database: 0,
+
+                    security: 0
+
+                };
+
+
+                answers.forEach(
+                    answer => {
+
+
+                        const questionNumber =
+                            parseInt(
+                                answer.name.replace(
+                                    "q",
+                                    ""
+                                )
+                            );
+
+
+                        const selectedOption =
+                            parseInt(
+                                answer.value
+                            );
+
+
+                        const question =
+                            selectedQuestions[
+                            questionNumber
+                            ];
+
+
+                        if (
+                            selectedOption === 0
+                        ) {
+
+                            careerScores[
+                                question.career
+                            ] += 4;
+
+                        }
+
+                        else if (
+                            selectedOption === 1
+                        ) {
+
+                            careerScores[
+                                question.career
+                            ] += 3;
+
+                        }
+
+                        else if (
+                            selectedOption === 2
+                        ) {
+
+                            careerScores[
+                                question.career
+                            ] += 2;
+
+                        }
+
+                        else {
+
+                            careerScores[
+                                question.career
+                            ] += 1;
+
+                        }
+
+                    }
+                );
+
+
+                /* FIND BEST CAREER */
+
+                let bestCareer =
+                    "software";
+
+
+                let highestScore =
+                    careerScores.software;
+
+
+                for (
+                    const career in careerScores
+                ) {
+
+
+                    if (
+                        careerScores[career] >
+                        highestScore
+                    ) {
+
+
+                        highestScore =
+                            careerScores[career];
+
+
+                        bestCareer =
+                            career;
+
+                    }
+
+                }
+
+
+                /* SCORE */
+
+                const maxScore =
+                    QUESTIONS_PER_TEST * 4;
+
+
+                const percentage =
+                    Math.round(
+                        (
+                            highestScore /
+                            maxScore
+                        ) * 100
+                    );
+
+
+                let careerName = "";
+
+                let message = "";
+
+
+                /* SOFTWARE */
+
+                if (
+                    bestCareer === "software"
+                ) {
+
+
+                    careerName =
+                        "Software Developer 💻";
+
+
+                    message =
+                        "Your answers show strong interest in programming, logical thinking and software development.";
+
+                }
+
+
+                /* WEB */
+
+                else if (
+                    bestCareer === "web"
+                ) {
+
+
+                    careerName =
+                        "Web Developer 🌐";
+
+
+                    message =
+                        "You appear to enjoy website development, UI design and frontend technologies.";
+
+                }
+
+
+                /* DATA */
+
+                else if (
+                    bestCareer === "data"
+                ) {
+
+
+                    careerName =
+                        "Data Analyst 📊";
+
+
+                    message =
+                        "Your interests match data analysis, statistics and problem solving.";
+
+                }
+
+
+                /* AI */
+
+                else if (
+                    bestCareer === "ai"
+                ) {
+
+
+                    careerName =
+                        "AI / ML Developer 🤖";
+
+
+                    message =
+                        "Your interests indicate a strong connection with Artificial Intelligence and Machine Learning.";
+
+                }
+
+
+                /* DATABASE */
+
+                else if (
+                    bestCareer === "database"
+                ) {
+
+
+                    careerName =
+                        "Database Developer 🗄️";
+
+
+                    message =
+                        "You show strong interest in SQL, databases and data management.";
+
+                }
+
+
+                /* SECURITY */
+
+                else {
+
+
+                    careerName =
+                        "Cyber Security Professional 🔐";
+
+
+                    message =
+                        "Your interests match cybersecurity, network security and ethical hacking.";
+
+                }
+
+
+                /* SHOW RESULT */
+
+                document.getElementById(
+                    "score"
+                ).innerText =
+                    percentage + "%";
+
+
+                document.getElementById(
+                    "career"
+                ).innerText =
+                    careerName;
+
+
+                document.getElementById(
+                    "message"
+                ).innerText =
+                    message;
+
+
+                document.getElementById(
+                    "result"
+                ).classList.add(
+                    "show"
+                );
+
+
+                document.getElementById(
+                    "result"
+                ).scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        /* =====================================================
+           START ASSESSMENT
+        ===================================================== */
+
+        generateQuestions();
+
+    </script>
+
+
+</body>
+
+</html>

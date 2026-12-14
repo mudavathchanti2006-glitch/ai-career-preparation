@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coding Practice | AI Career Preparation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .language-section {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .language-section h2 {
+            margin-bottom: 10px;
+            color: #312e81;
+        }
+
+        .language-section p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .language-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .language-btn {
+            border: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .python-btn {
+            background: #facc15;
+            color: #111827;
+        }
+
+        .java-btn {
+            background: #f97316;
+            color: white;
+        }
+
+        .js-btn {
+            background: #f7df1e;
+            color: #111827;
+        }
+
+        .language-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        #quizBox {
+            display: none;
+            background: white;
+            margin-top: 25px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .language-name {
+            color: #4f46e5;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .question-number {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin: 15px 0 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4f46e5, #9333ea);
+            transition: 0.3s;
+        }
+
+        .question {
+            font-size: 21px;
+            line-height: 1.5;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            border: 2px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: #6366f1;
+            background: #eef2ff;
+        }
+
+        .option.selected {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .option.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+        }
+
+        .option.wrong {
+            border-color: #dc2626;
+            background: #fee2e2;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .prev-btn {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .next-btn {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .submit-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        .nav-btn:hover {
+            opacity: 0.9;
+        }
+
+        #resultBox {
+            display: none;
+            background: white;
+            margin-top: 25px;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        #resultBox h2 {
+            color: #4f46e5;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 45px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 20px;
+        }
+
+        .result-message {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .restart-btn {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 13px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            #quizBox,
+            .language-section {
+                padding: 20px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 AI Career Preparation</h1>
+    <a href="/dashboard">Dashboard</a>
+</header>
+
+<div class="container">
+
+    <!-- LANGUAGE SELECTION -->
+
+    <div class="language-section" id="languageSection">
+
+        <h2>💻 Coding Practice</h2>
+
+        <p>
+            Select a programming language and practice 50 questions.
+        </p>
+
+        <div class="language-buttons">
+
+            <button class="language-btn python-btn"
+                    onclick="startQuiz('Python')">
+                🐍 Python
+            </button>
+
+            <button class="language-btn java-btn"
+                    onclick="startQuiz('Java')">
+                ☕ Java
+            </button>
+
+            <button class="language-btn js-btn"
+                    onclick="startQuiz('JavaScript')">
+                🟨 JavaScript
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUIZ -->
+
+    <div id="quizBox">
+
+        <div class="quiz-top">
+
+            <div class="language-name" id="languageName">
+                Python
+            </div>
+
+            <div class="question-number" id="questionNumber">
+                Question 1 of 50
+            </div>
+
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question" id="questionText"></div>
+
+        <div class="options" id="optionsContainer"></div>
+
+        <div class="buttons">
+
+            <button class="nav-btn prev-btn"
+                    onclick="previousQuestion()">
+                ← Previous
+            </button>
+
+            <button class="nav-btn next-btn"
+                    id="nextButton"
+                    onclick="nextQuestion()">
+                Next →
+            </button>
+
+            <button class="nav-btn submit-btn"
+                    id="submitButton"
+                    onclick="submitQuiz()"
+                    style="display:none;">
+                Submit Test
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div id="resultBox">
+
+        <h2>🎉 Test Completed!</h2>
+
+        <div class="score" id="scoreText">
+            0 / 50
+        </div>
+
+        <div class="result-message" id="resultMessage"></div>
+
+        <button class="restart-btn"
+                onclick="restartQuiz()">
+            Practice Again
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   QUESTION BANK
+   50 PYTHON + 50 JAVA + 50 JAVASCRIPT
+========================================================= */
+
+const questionBank = {
+
+Python: [
+
+{
+q:"Which keyword is used to define a function in Python?",
+o:["function","def","func","define"],
+a:1
+},
+
+{
+q:"Which symbol is used for comments in Python?",
+o:["//","#","<!--","/*"],
+a:1
+},
+
+{
+q:"Which of these is a Python list?",
+o:["{1,2,3}","[1,2,3]","(1,2,3)","<1,2,3>"],
+a:1
+},
+
+{
+q:"Which function is used to display output in Python?",
+o:["echo()","print()","display()","write()"],
+a:1
+},
+
+{
+q:"Which function is used to get the length of a list?",
+o:["length()","size()","len()","count()"],
+a:2
+},
+
+{
+q:"Which data type stores True or False?",
+o:["int","str","bool","float"],
+a:2
+},
+
+{
+q:"What is the extension of a Python file?",
+o:[".java",".py",".python",".pt"],
+a:1
+},
+
+{
+q:"Which keyword is used for a loop over a sequence?",
+o:["loop","for","repeat","foreach"],
+a:1
+},
+
+{
+q:"Which keyword is used to create a class?",
+o:["object","class","struct","define"],
+a:1
+},
+
+{
+q:"Which operator is used for exponentiation?",
+o:["^","**","//","%%"],
+a:1
+},
+
+{
+q:"What is the output of 10 // 3?",
+o:["3","3.33","1","4"],
+a:0
+},
+
+{
+q:"Which method adds an item to the end of a list?",
+o:["add()","append()","insertEnd()","push()"],
+a:1
+},
+
+{
+q:"Which method removes an item from a list?",
+o:["delete()","remove()","erase()","clearOne()"],
+a:1
+},
+
+{
+q:"Which data type stores key-value pairs?",
+o:["List","Tuple","Dictionary","Set"],
+a:2
+},
+
+{
+q:"Which brackets are used for dictionaries?",
+o:["[]","()","{}","<>"],
+a:2
+},
+
+{
+q:"Which keyword is used to handle exceptions?",
+o:["try","check","error","catch"],
+a:0
+},
+
+{
+q:"Which block executes when an exception occurs?",
+o:["except","error","catch","exception"],
+a:0
+},
+
+{
+q:"Which keyword creates an anonymous function?",
+o:["anonymous","lambda","function","def"],
+a:1
+},
+
+{
+q:"Which Python library is commonly used for mathematical operations?",
+o:["math","calc","number","mathematics"],
+a:0
+},
+
+{
+q:"Which keyword exits a loop?",
+o:["stop","exit","break","return"],
+a:2
+},
+
+{
+q:"Which keyword skips the current loop iteration?",
+o:["skip","continue","pass","next"],
+a:1
+},
+
+{
+q:"Which keyword does nothing and acts as a placeholder?",
+o:["empty","pass","skip","none"],
+a:1
+},
+
+{
+q:"What does IDE stand for?",
+o:["Integrated Development Environment","Internet Development Engine","Internal Data Editor","Integrated Data Execution"],
+a:0
+},
+
+{
+q:"Which function converts a string to an integer?",
+o:["integer()","int()","strint()","number()"],
+a:1
+},
+
+{
+q:"Which function converts a value to a string?",
+o:["string()","str()","text()","convert()"],
+a:1
+},
+
+{
+q:"Which operator checks equality?",
+o:["=","==","===","!="],
+a:1
+},
+
+{
+q:"Which operator means not equal?",
+o:["<>","!=","not=","!=="],
+a:1
+},
+
+{
+q:"Which collection does not allow duplicate values?",
+o:["List","Tuple","Set","Dictionary"],
+a:2
+},
+
+{
+q:"Which keyword imports a module?",
+o:["include","using","import","require"],
+a:2
+},
+
+{
+q:"Which statement is used for conditional execution?",
+o:["if","when","condition","check"],
+a:0
+},
+
+{
+q:"Which keyword represents logical AND?",
+o:["&&","and","AND","&"],
+a:1
+},
+
+{
+q:"Which keyword represents logical OR?",
+o:["||","or","OR","|"],
+a:1
+},
+
+{
+q:"Which keyword represents logical NOT?",
+o:["!","not","NOT","~"],
+a:1
+},
+
+{
+q:"What is a tuple?",
+o:["Mutable sequence","Immutable sequence","Function","Dictionary"],
+a:1
+},
+
+{
+q:"Which brackets create a tuple?",
+o:["[]","{}","()","<>"],
+a:2
+},
+
+{
+q:"Which method converts a string to lowercase?",
+o:["lower()","lowercase()","small()","down()"],
+a:0
+},
+
+{
+q:"Which method converts a string to uppercase?",
+o:["upper()","uppercase()","big()","up()"],
+a:0
+},
+
+{
+q:"Which method splits a string?",
+o:["divide()","split()","break()","separate()"],
+a:1
+},
+
+{
+q:"Which method joins strings?",
+o:["join()","combine()","merge()","concat()"],
+a:0
+},
+
+{
+q:"What does len('Python') return?",
+o:["5","6","7","4"],
+a:1
+},
+
+{
+q:"Which keyword is used to return a value from a function?",
+o:["send","return","output","give"],
+a:1
+},
+
+{
+q:"Which function returns the type of an object?",
+o:["datatype()","typeof()","type()","gettype()"],
+a:2
+},
+
+{
+q:"Which value represents no value in Python?",
+o:["null","undefined","None","empty"],
+a:2
+},
+
+{
+q:"Which keyword is used to create an iterator?",
+o:["iter","iterator","iterate","loop"],
+a:0
+},
+
+{
+q:"Which function gets the next item from an iterator?",
+o:["next()","get()","forward()","move()"],
+a:0
+},
+
+{
+q:"Which built-in function returns the largest item?",
+o:["large()","max()","maximum()","top()"],
+a:1
+},
+
+{
+q:"Which built-in function returns the smallest item?",
+o:["small()","min()","minimum()","bottom()"],
+a:1
+},
+
+{
+q:"Which function generates a sequence of numbers?",
+o:["numbers()","range()","sequence()","generate()"],
+a:1
+},
+
+{
+q:"Which keyword is used to create an object from a class?",
+o:["new","create","class","There is no new keyword"],
+a:3
+},
+
+{
+q:"Which Python implementation is most commonly used?",
+o:["CPython","Jython only","IronPython only","PyScript"],
+a:0
+},
+
+{
+q:"Python is mainly known as which type of language?",
+o:["Low-level","High-level","Machine language","Assembly"],
+a:1
+}
+
+],
+
+
+Java: [
+
+{
+q:"Which keyword is used to create a class in Java?",
+o:["class","Class","define","struct"],
+a:0
+},
+
+{
+q:"Which method is the entry point of a Java program?",
+o:["start()","main()","run()","execute()"],
+a:1
+},
+
+{
+q:"Which keyword creates an object?",
+o:["create","new","object","make"],
+a:1
+},
+
+{
+q:"Which data type stores integers?",
+o:["float","int","String","boolean"],
+a:1
+},
+
+{
+q:"Which data type stores true or false?",
+o:["bool","boolean","BooleanType","logical"],
+a:1
+},
+
+{
+q:"Which keyword is used for inheritance?",
+o:["inherits","extends","inherit","super"],
+a:1
+},
+
+{
+q:"Which keyword refers to the parent class?",
+o:["parent","base","super","this"],
+a:2
+},
+
+{
+q:"Which keyword refers to the current object?",
+o:["current","this","self","object"],
+a:1
+},
+
+{
+q:"Which keyword prevents inheritance?",
+o:["static","final","private","stop"],
+a:1
+},
+
+{
+q:"Which access modifier provides the widest access?",
+o:["private","protected","public","default"],
+a:2
+},
+
+{
+q:"Which modifier makes a variable belong to the class?",
+o:["class","static","shared","global"],
+a:1
+},
+
+{
+q:"Which keyword is used for exception handling?",
+o:["try","check","error","handle"],
+a:0
+},
+
+{
+q:"Which block handles exceptions?",
+o:["catch","except","error","handle"],
+a:0
+},
+
+{
+q:"Which block always executes after try/catch?",
+o:["always","finally","last","end"],
+a:1
+},
+
+{
+q:"Which keyword manually throws an exception?",
+o:["throw","throws","error","exception"],
+a:0
+},
+
+{
+q:"Which keyword declares that a method may throw exceptions?",
+o:["throw","throws","exception","declare"],
+a:1
+},
+
+{
+q:"Which collection stores unique elements?",
+o:["List","Set","ArrayList","Vector"],
+a:1
+},
+
+{
+q:"Which collection stores key-value pairs?",
+o:["List","Set","Map","Queue"],
+a:2
+},
+
+{
+q:"Which class is commonly used for dynamic arrays?",
+o:["DynamicArray","ArrayList","ListArray","VectorList"],
+a:1
+},
+
+{
+q:"Which class is used to read input from the console?",
+o:["InputReader","Scanner","ConsoleReader","ReaderInput"],
+a:1
+},
+
+{
+q:"Which package contains Scanner?",
+o:["java.io","java.util","java.lang","java.net"],
+a:1
+},
+
+{
+q:"Which keyword is used to define an interface?",
+o:["interface","Interface","implements","abstract"],
+a:0
+},
+
+{
+q:"Which keyword implements an interface?",
+o:["extends","implements","interface","inherit"],
+a:1
+},
+
+{
+q:"Which keyword defines an abstract class?",
+o:["abstract","virtual","interface","base"],
+a:0
+},
+
+{
+q:"Which method converts a string to lowercase?",
+o:["lower()","toLowerCase()","lowercase()","downCase()"],
+a:1
+},
+
+{
+q:"Which method converts a string to uppercase?",
+o:["upper()","toUpperCase()","uppercase()","upCase()"],
+a:1
+},
+
+{
+q:"Which method gets the length of a String?",
+o:["size()","length()","len()","count()"],
+a:1
+},
+
+{
+q:"Which operator compares primitive values?",
+o:["=","==","===","equals"],
+a:1
+},
+
+{
+q:"Which method compares String contents?",
+o:["==","compare()","equals()","same()"],
+a:2
+},
+
+{
+q:"What is JVM?",
+o:["Java Variable Machine","Java Virtual Machine","Java Visual Machine","Java Verified Machine"],
+a:1
+},
+
+{
+q:"What is JDK?",
+o:["Java Development Kit","Java Design Kit","Java Debug Kit","Java Data Kit"],
+a:0
+},
+
+{
+q:"What is JRE?",
+o:["Java Runtime Environment","Java Run Engine","Java Runtime Editor","Java Resource Environment"],
+a:0
+},
+
+{
+q:"Java source files usually have which extension?",
+o:[".js",".java",".class",".jav"],
+a:1
+},
+
+{
+q:"Java bytecode is stored in which file?",
+o:[".java",".byte",".class",".jarcode"],
+a:2
+},
+
+{
+q:"Which command compiles Java code?",
+o:["java","javac","compile","jcompile"],
+a:1
+},
+
+{
+q:"Which command runs a Java class?",
+o:["run","java","javac","execute"],
+a:1
+},
+
+{
+q:"Which concept means hiding implementation details?",
+o:["Inheritance","Encapsulation","Polymorphism","Compilation"],
+a:1
+},
+
+{
+q:"Which concept allows one interface with many implementations?",
+o:["Inheritance","Polymorphism","Encapsulation","Compilation"],
+a:1
+},
+
+{
+q:"Which concept means deriving a class from another class?",
+o:["Inheritance","Abstraction","Encapsulation","Casting"],
+a:0
+},
+
+{
+q:"Which concept hides unnecessary details?",
+o:["Abstraction","Inheritance","Compilation","Casting"],
+a:0
+},
+
+{
+q:"Can Java support multiple inheritance through classes?",
+o:["Yes","No","Only with final","Only with private"],
+a:1
+},
+
+{
+q:"Java supports multiple inheritance using:",
+o:["Classes","Interfaces","Variables","Packages"],
+a:1
+},
+
+{
+q:"Which keyword is used to create a constant variable?",
+o:["constant","final","const","fixed"],
+a:1
+},
+
+{
+q:"Which primitive type stores a single character?",
+o:["String","char","character","text"],
+a:1
+},
+
+{
+q:"Which primitive type stores decimal values?",
+o:["int","boolean","double","char"],
+a:2
+},
+
+{
+q:"Which keyword exits a loop?",
+o:["exit","break","stop","leave"],
+a:1
+},
+
+{
+q:"Which keyword skips an iteration?",
+o:["skip","continue","next","pass"],
+a:1
+},
+
+{
+q:"Which loop executes at least once?",
+o:["for","while","do-while","foreach"],
+a:2
+},
+
+{
+q:"Which keyword imports a Java package/class?",
+o:["include","import","using","require"],
+a:1
+},
+
+{
+q:"Which package is automatically imported in Java?",
+o:["java.util","java.lang","java.io","java.net"],
+a:1
+},
+
+{
+q:"Java is primarily which type of language?",
+o:["Object-oriented","Assembly","Machine","Markup"],
+a:0
+}
+
+],
+
+
+JavaScript: [
+
+{
+q:"Which keyword declares a variable that can be reassigned?",
+o:["let","constant","define","varonly"],
+a:0
+},
+
+{
+q:"Which keyword declares a constant?",
+o:["constant","const","fixed","final"],
+a:1
+},
+
+{
+q:"Which keyword was traditionally used to declare variables?",
+o:["var","variable","letvar","define"],
+a:0
+},
+
+{
+q:"Which symbol starts a single-line comment?",
+o:["#","//","<!--","/*"],
+a:1
+},
+
+{
+q:"Which symbol is used for strict equality?",
+o:["=","==","===","!="],
+a:2
+},
+
+{
+q:"Which operator assigns a value?",
+o:["==","=","===","=>"],
+a:1
+},
+
+{
+q:"Which function displays a message in the browser console?",
+o:["print()","console.log()","display()","write()"],
+a:1
+},
+
+{
+q:"Which function displays a popup message?",
+o:["popup()","alert()","message()","show()"],
+a:1
+},
+
+{
+q:"Which keyword defines a function?",
+o:["function","def","func","method"],
+a:0
+},
+
+{
+q:"Which symbol is used for arrow functions?",
+o:["->","=>","<-","==>"],
+a:1
+},
+
+{
+q:"Which data type represents true or false?",
+o:["boolean","bool","logical","bit"],
+a:0
+},
+
+{
+q:"Which value represents no intentional value?",
+o:["empty","null","zero","false"],
+a:1
+},
+
+{
+q:"Which value means a variable has not been assigned?",
+o:["null","undefined","empty","none"],
+a:1
+},
+
+{
+q:"Which method adds an element to the end of an array?",
+o:["append()","push()","add()","insert()"],
+a:1
+},
+
+{
+q:"Which method removes the last element?",
+o:["pop()","remove()","deleteLast()","pull()"],
+a:0
+},
+
+{
+q:"Which method adds an element to the beginning?",
+o:["start()","unshift()","prepend()","first()"],
+a:1
+},
+
+{
+q:"Which method removes the first element?",
+o:["shift()","removeFirst()","popFirst()","delete()"],
+a:0
+},
+
+{
+q:"Which property gives the length of an array?",
+o:["size","length","count","total"],
+a:1
+},
+
+{
+q:"Which method converts an object to JSON?",
+o:["JSON.parse()","JSON.stringify()","JSON.convert()","JSON.object()"],
+a:1
+},
+
+{
+q:"Which method converts JSON text to an object?",
+o:["JSON.parse()","JSON.stringify()","JSON.object()","JSON.convert()"],
+a:0
+},
+
+{
+q:"Which keyword is used for a conditional statement?",
+o:["if","condition","when","check"],
+a:0
+},
+
+{
+q:"Which keyword handles the alternative condition?",
+o:["otherwise","else","elif","default"],
+a:1
+},
+
+{
+q:"Does JavaScript use 'elif'?",
+o:["Yes","No","Only in browsers","Only in Node.js"],
+a:1
+},
+
+{
+q:"Which keyword is used for loops?",
+o:["for","loop","repeat","iterate"],
+a:0
+},
+
+{
+q:"Which loop runs while a condition is true?",
+o:["while","during","repeat","loopwhile"],
+a:0
+},
+
+{
+q:"Which keyword exits a loop?",
+o:["stop","exit","break","end"],
+a:2
+},
+
+{
+q:"Which keyword skips the current iteration?",
+o:["skip","continue","next","pass"],
+a:1
+},
+
+{
+q:"Which object represents the browser document?",
+o:["WINDOW","HTML","DOM","document"],
+a:3
+},
+
+{
+q:"Which method selects an element by ID?",
+o:["getElementById()","selectById()","findId()","getId()"],
+a:0
+},
+
+{
+q:"Which method selects the first matching CSS selector?",
+o:["querySelector()","select()","cssSelect()","findSelector()"],
+a:0
+},
+
+{
+q:"Which event occurs when a button is clicked?",
+o:["onpress","onclick","onbutton","clickbutton"],
+a:1
+},
+
+{
+q:"Which method attaches an event handler?",
+o:["addEventListener()","addEvent()","attachEvent()","listen()"],
+a:0
+},
+
+{
+q:"Which keyword is used to handle errors in JavaScript?",
+o:["try...catch","try...except","error...catch","handle...error"],
+a:0
+},
+
+{
+q:"Which keyword throws a custom error?",
+o:["raise","throw","error","fail"],
+a:1
+},
+
+{
+q:"Which method executes a function after a delay?",
+o:["setDelay()","setTimeout()","wait()","sleep()"],
+a:1
+},
+
+{
+q:"Which method repeats a function at fixed intervals?",
+o:["setRepeat()","setInterval()","loopTime()","repeatFn()"],
+a:1
+},
+
+{
+q:"What does typeof [] return in JavaScript?",
+o:["array","list","object","undefined"],
+a:2
+},
+
+{
+q:"Which method creates a new array with transformed elements?",
+o:["forEach()","map()","filter()","reduce()"],
+a:1
+},
+
+{
+q:"Which method returns elements that pass a condition?",
+o:["map()","filter()","findIndex()","slice()"],
+a:1
+},
+
+{
+q:"Which method reduces an array to a single value?",
+o:["reduce()","combine()","fold()","sum()"],
+a:0
+},
+
+{
+q:"Which operator checks both value and type inequality?",
+o:["!=","!==","<>","=/="],
+a:1
+},
+
+{
+q:"Which keyword declares a class in JavaScript?",
+o:["struct","class","object","type"],
+a:1
+},
+
+{
+q:"Which keyword creates an instance of a class?",
+o:["create","make","new","init"],
+a:2
+},
+
+{
+q:"Which keyword refers to the current object?",
+o:["self","me","this","current"],
+a:2
+},
+
+{
+q:"Which keyword marks a function as asynchronous?",
+o:["await","async","defer","promise"],
+a:1
+},
+
+{
+q:"Which keyword pauses an async function until a Promise settles?",
+o:["wait","pause","await","yield"],
+a:2
+},
+
+{
+q:"Which method removes whitespace from both ends of a string?",
+o:["strip()","clean()","trim()","cut()"],
+a:2
+},
+
+{
+q:"Which method checks if an array includes a value?",
+o:["contains()","has()","includes()","exists()"],
+a:2
+},
+
+{
+q:"Which operator spreads elements of an array or object?",
+o:["***","...","->","::"],
+a:1
+},
+
+{
+q:"Which keyword exports a function or variable from an ES module?",
+o:["share","export","module","public"],
+a:1
+}
+
+]
+};
+
+/* =========================================================
+   QUIZ STATE
+========================================================= */
+
+let currentLanguage = "";
+let currentQuestions = [];
+let currentQuestionIndex = 0;
+let score = 0;
+let userAnswers = [];
+
+/* =========================================================
+   FUNCTIONS
+========================================================= */
+
+function startQuiz(language) {
+    currentLanguage = language;
+    currentQuestions = questionBank[language];
+    currentQuestionIndex = 0;
+    score = 0;
+    userAnswers = new Array(currentQuestions.length).fill(null);
+
+    document.getElementById("languageSection").style.display = "none";
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("quizBox").style.display = "block";
+    document.getElementById("languageName").innerText = language;
+
+    showQuestion();
+}
+
+function showQuestion() {
+    const qData = currentQuestions[currentQuestionIndex];
+    
+    document.getElementById("questionNumber").innerText = 
+        `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
+        
+    const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+
+    document.getElementById("questionText").innerText = qData.q;
+    
+    const optionsContainer = document.getElementById("optionsContainer");
+    optionsContainer.innerHTML = "";
+    
+    qData.o.forEach((opt, index) => {
+        const optDiv = document.createElement("div");
+        optDiv.className = "option";
+        if (userAnswers[currentQuestionIndex] === index) {
+            optDiv.classList.add("selected");
+        }
+        optDiv.innerText = opt;
+        optDiv.onclick = () => selectOption(index);
+        optionsContainer.appendChild(optDiv);
+    });
+
+    const prevBtn = document.querySelector(".prev-btn");
+    if (prevBtn) {
+        prevBtn.disabled = currentQuestionIndex === 0;
+        prevBtn.style.opacity = currentQuestionIndex === 0 ? "0.5" : "1";
+    }
+
+    document.getElementById("nextButton").style.display = 
+        (currentQuestionIndex === currentQuestions.length - 1) ? "none" : "block";
+    
+    document.getElementById("submitButton").style.display = 
+        (currentQuestionIndex === currentQuestions.length - 1) ? "block" : "none";
+}
+
+function selectOption(index) {
+    userAnswers[currentQuestionIndex] = index;
+    const options = document.querySelectorAll(".option");
+    options.forEach(opt => opt.classList.remove("selected"));
+    options[index].classList.add("selected");
+}
+
+function previousQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        showQuestion();
+    }
+}
+
+function nextQuestion() {
+    if (currentQuestionIndex < currentQuestions.length - 1) {
+        currentQuestionIndex++;
+        showQuestion();
+    }
+}
+
+function submitQuiz() {
+    score = 0;
+    for (let i = 0; i < currentQuestions.length; i++) {
+        if (userAnswers[i] === currentQuestions[i].a) {
+            score++;
+        }
+    }
+    
+    document.getElementById("quizBox").style.display = "none";
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("scoreText").innerText = `${score} / ${currentQuestions.length}`;
+    
+    let message = "";
+    const percentage = (score / currentQuestions.length) * 100;
+    
+    if (percentage >= 80) message = "Excellent work! You have a great grasp of " + currentLanguage + ".";
+    else if (percentage >= 50) message = "Good job! Keep practicing to improve your skills.";
+    else message = "Don't give up! Review the basics and try again.";
+    
+    document.getElementById("resultMessage").innerText = message;
+}
+
+function restartQuiz() {
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("languageSection").style.display = "block";
+}
+</script>
+</body>
+</html>
